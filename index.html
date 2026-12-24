@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="FB Autoload: рабочий проект автоматизации рекламных операций. Архитектура, восстановление после сбоев и разработка с AI.">
   <meta name="theme-color" content="#080b16">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YrJ0C9hs/kvs0E8GeuhAVqTBUkAramJ789tVGy/Oxzc='; style-src 'sha256-WQPLNykjFfDb/sX8hQEHXKDcHjDDPfuiggXXx2Z9Fe0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ka4KKMq6GvOgQIQIlZegzCTc0scnKXcSicJyR0F5XQE='; style-src 'sha256-QuunDhOckP+Wt51ZeFARcUDxFKalKbnHaYxDmBwJSxQ='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>FB Autoload · Automation in motion</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMxNjIzMmMiLz48cGF0aCBkPSJNMTAgMjhWMTJoN3YxNk0yMyAyOFYxMmg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYWYzNmIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xNyAyMGgxMyIgc3Ryb2tlPSIjYmFmMzZiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K" type="image/svg+xml">
   <style>:root{--paper:#f5f5f0;--ink:#16232c;--muted:#626c71;--line:#d8dedb;--mint:#baf36b;--deep:#101c26;--panel:#182731;--green:#2d6846;--amber:#86540c;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -101,6 +101,36 @@
 @media(prefers-reduced-motion:reduce){.showcase-v2 *, .showcase-v2 *:before,.showcase-v2 *:after{animation:none!important;transition:none!important}.packet{display:none!important}.showcase-v2 .v2-button:hover{transform:none}}
 
 @media(max-width:800px){.hero-v2{overflow:clip}.hero-v2:before{inset:0}.hero-intro h1 em{max-width:100%}}
+
+/* Fictional reporting stage, integrated into the launch simulation. */
+.launch-actions{flex-wrap:wrap}
+.demo-report[hidden]{display:none}
+.demo-report{margin-top:22px;padding:17px;border-radius:12px;border:1px solid #537d60;background:radial-gradient(ellipse at 85% 4%,#284b34 0%,transparent 55%),#111f28;overflow:hidden;animation:reportReveal .4s ease-out both}
+@keyframes reportReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.report-header{display:flex;align-items:center;justify-content:space-between;gap:8px;font:9px var(--mono);letter-spacing:.07em;color:#9eb3c3;margin-bottom:12px}
+.report-tag{color:var(--mint);letter-spacing:0;border:1px solid #44694c;padding:4px 6px;border-radius:4px;white-space:nowrap}
+.demo-report h3{margin:0;color:#eaf2f6}
+.report-subtitle{color:#a6bcc9;font-size:11px;line-height:1.55;margin-top:8px}
+.report-roi{border:1px solid #527a56;background:#1a3329;border-radius:8px;padding:15px;margin-top:15px;display:grid;gap:7px;min-width:0}
+.report-roi span,.report-roi small{font:9px var(--mono);color:#b4cfb8;letter-spacing:.055em}
+.report-roi strong{font-size:clamp(38px,8vw,60px);font-weight:750;line-height:1;color:var(--mint);letter-spacing:-.06em}
+.report-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.report-metrics>div{border:1px solid #354955;border-radius:6px;padding:9px;min-width:0;background:#162631}
+.report-metrics dt{font-size:10px;color:#a6bcc9}
+.report-metrics dd{margin:6px 0 0;font:600 16px var(--mono);color:#eaf2f6;overflow-wrap:anywhere}
+.report-metrics>div:last-child dd{color:var(--mint)}
+.report-bars{display:grid;gap:8px;margin:14px 0}
+.report-bars>div{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:9px;font-size:10px;color:#a6bcc9}
+.report-bars progress{height:8px;display:block;width:100%;border:0;border-radius:5px;overflow:hidden;appearance:none;background:#293b46;accent-color:var(--mint);animation:reportBar .55s ease-out both;transform-origin:left}
+.report-bars progress::-webkit-progress-bar{background:#293b46}
+.report-bars progress::-webkit-progress-value{background:var(--mint);border-radius:5px}
+.report-bars>div:first-child progress::-webkit-progress-value{background:#7d94a5}
+.report-bars progress::-moz-progress-bar{background:var(--mint)}
+@keyframes reportBar{from{transform:scaleX(.03)}to{transform:scaleX(1)}}
+.report-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #354955;font-size:10px;color:#a6bcc9}
+.report-foot>span:first-child{color:var(--mint)}
+@media(max-width:450px){.demo-report{padding:12px}.report-metrics{gap:4px}.report-metrics>div{padding:7px}.report-metrics dd{font-size:13px}.launch-actions{gap:8px}.launch-actions .button{flex-grow:1}}
+@media(prefers-reduced-motion:reduce){.demo-report,.report-bars progress{animation:none}}
 </style>
 </head>
 <body class="showcase-v2">
@@ -163,7 +193,7 @@
       <div class="wrap">
         <div class="section-label"><span>03 / ПРАКТИКА</span><span>OFFLINE SIMULATION</span></div>
         <div class="demo-grid launch-grid">
-          <div class="demo-copy"><h2 id="demo-title">Возьмите<br>управление<br><span>на себя.</span></h2><p>Пройдите один сценарий самостоятельно. Выбор → план → подтверждение → результат.</p><ol class="demo-story"><li><span>01</span> Кампания и страна</li><li><span>02</span> Выбранные креативы</li><li><span>03</span> Готовые кабинеты</li><li><span>04</span> План → запуск → результат</li></ol><div class="boundary-note">Упрощённая симуляция, не рабочий интерфейс. Все данные вымышлены. Ничего не загружается в Meta, деньги не списываются. Время выполнения условное.</div></div>
+          <div class="demo-copy"><h2 id="demo-title">Возьмите<br>управление<br><span>на себя.</span></h2><p>Пройдите один сценарий самостоятельно. Выбор → план → подтверждение → результат → отчёт.</p><ol class="demo-story"><li><span>01</span> Кампания и страна</li><li><span>02</span> Выбранные креативы</li><li><span>03</span> Готовые кабинеты</li><li><span>04</span> План → запуск → отчёт</li></ol><div class="boundary-note">Упрощённая симуляция, не рабочий интерфейс. Все данные вымышлены. Ничего не загружается в Meta, деньги не списываются. Время выполнения условное.</div></div>
           <div class="demo-panel launch-panel" id="launch-demo" data-step="campaign" data-status="draft">
             <div class="demo-panel-top"><span>FB AUTOLOAD / ЗАПУСК</span><span class="small-badge">INTERACTIVE DEMO</span></div>
             <ol class="launch-stepper" aria-label="Этапы запуска"><li class="current" aria-current="step"><span>1</span>Кампания</li><li><span>2</span>Креативы</li><li><span>3</span>Кабинеты</li><li><span>4</span>План</li><li><span>5</span>Результат</li></ol>
@@ -184,8 +214,17 @@
             </section>
             <section class="launch-stage" data-panel="result" aria-labelledby="stage-result" hidden>
               <h3 id="stage-result" tabindex="-1"><span id="result-heading">Приложение выполняет план</span></h3><p class="stage-help" id="result-summary"></p><div class="progress-meta"><span id="launch-activity">Подготовка выбранных медиа</span><strong id="launch-progress-text">0%</strong></div><progress id="launch-progress" value="0" max="100" aria-label="Выполнение демо-запуска">0%</progress><div class="launch-results" id="launch-results"></div>
+              <section class="demo-report" id="demo-report" aria-labelledby="report-title" hidden>
+                <div class="report-header"><span>04 / ANALYTICS</span><span class="report-tag">● ДЕМО-ДАННЫЕ</span></div>
+                <h3 id="report-title" tabindex="-1">Сводный отчёт</h3>
+                <p class="report-subtitle">Расходы и доходы объединены в одном представлении. Все финансовые показатели вымышлены.</p>
+                <div class="report-roi"><span>ROI / ЧИСТАЯ ОТДАЧА</span><strong id="report-roi">300%</strong><small>ПРИБЫЛЬ / РАСХОДЫ × 100</small></div>
+                <dl class="report-metrics"><div><dt>Расходы</dt><dd id="report-spend">—</dd></div><div><dt>Выручка</dt><dd id="report-revenue">—</dd></div><div><dt>Прибыль</dt><dd id="report-profit">—</dd></div></dl>
+                <div class="report-bars" aria-label="Сравнение расходов и выручки"><div><span>Расходы</span><progress value="25" max="100" aria-label="Расходы: 25% выручки"></progress></div><div><span>Выручка</span><progress value="100" max="100" aria-label="Выручка: 100%"></progress></div></div>
+                <p class="report-foot"><span>✓ Сверка источников</span><span id="report-count"></span></p>
+              </section>
             </section>
-            <div class="launch-actions"><button type="button" class="launch-back" id="demo-back" hidden>← Назад</button><button type="button" class="button primary" id="demo-next" disabled>Продолжить →</button><button type="button" class="button primary" id="demo-start" hidden>Запустить демо →</button><button type="button" class="button primary" id="demo-restart" hidden>Пройти ещё раз ↻</button></div>
+            <div class="launch-actions"><button type="button" class="launch-back" id="demo-back" hidden>← Назад</button><button type="button" class="button primary" id="demo-next" disabled>Продолжить →</button><button type="button" class="button primary" id="demo-start" hidden>Запустить демо →</button><button type="button" class="button primary" id="demo-report-button" aria-controls="demo-report" aria-expanded="false" hidden>Получить отчёт →</button><button type="button" class="button primary" id="demo-restart" hidden>Пройти ещё раз ↻</button></div>
             <p class="launch-status" id="launch-status" role="status" aria-live="polite">Загрузка интерактивного примера…</p>
             <template id="creative-template"><label class="creative-option"><input type="checkbox"><span class="creative-poster"><span aria-hidden="true">▶</span><small></small></span><span class="option-copy"><strong class="option-name"></strong><small class="option-detail"></small></span></label></template>
             <template id="account-template"><label class="account-option"><input type="checkbox"><span class="option-copy"><strong class="option-name"></strong><small class="option-detail"></small></span><span class="option-state"></span></label></template>
@@ -310,7 +349,17 @@ function advanceDemo(state) {
   };
 }
 
-return { DEMO_CAMPAIGNS, DEMO_CREATIVES, DEMO_ACCOUNTS, DEMO_STAGES, DEMO_STEPS, createLaunchDemo, selectCampaign, toggleCreative, toggleAccount, canContinue, nextStep, previousStep, summarizeDemo, startDemo, advanceDemo };
+// Offline example only: illustrative revenue is four times cost (profit/cost = 300%).
+function buildDemoReport(state) {
+  if (state.step !== "result" || state.status !== "completed") throw new Error("Сначала завершите симуляцию");
+  const plan = summarizeDemo(state);
+  const spend = plan.dailyBudget;
+  const revenue = spend * 4;
+  const profit = revenue - spend;
+  return { spend, revenue, profit, roi: profit / spend * 100, campaigns: plan.campaigns, ads: plan.ads };
+}
+
+return { DEMO_CAMPAIGNS, DEMO_CREATIVES, DEMO_ACCOUNTS, DEMO_STAGES, DEMO_STEPS, createLaunchDemo, selectCampaign, toggleCreative, toggleAccount, canContinue, nextStep, previousStep, summarizeDemo, startDemo, advanceDemo, buildDemoReport };
 };
 
 async function connectDemo() {
@@ -325,11 +374,14 @@ async function connectDemo() {
   }
   let state = model.createLaunchDemo();
   let animationTimer = null;
+  let reportShown = false;
   const campaign = document.getElementById("demo-campaign");
   const next = document.getElementById("demo-next");
   const back = document.getElementById("demo-back");
   const start = document.getElementById("demo-start");
   const restart = document.getElementById("demo-restart");
+  const reportButton = document.getElementById("demo-report-button");
+  const report = document.getElementById("demo-report");
   const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
 
   for (const item of model.DEMO_CAMPAIGNS) {
@@ -385,6 +437,9 @@ async function connectDemo() {
     start.hidden = state.step !== "review";
     restart.hidden = state.step !== "result";
     restart.disabled = state.status === "running";
+    reportButton.hidden = state.status !== "completed" || reportShown;
+    reportButton.setAttribute("aria-expanded", String(reportShown));
+    report.hidden = !reportShown || state.status !== "completed";
     status.textContent = state.status === "running" ? "Симуляция запуска · без реальных запросов" : state.status === "completed" ? "Симуляция завершена · ничего не опубликовано в Meta" : "Демонстрационные кампании, файлы и кабинеты";
     if (["review", "result"].includes(state.step)) {
       const plan = model.summarizeDemo(state);
@@ -438,8 +493,23 @@ async function connectDemo() {
       while (state.status === "running") advance();
     } else animationTimer = setInterval(advance, 450);
   });
+  reportButton.addEventListener("click", () => {
+    if (state.status !== "completed" || reportShown) return;
+    const metrics = model.buildDemoReport(state);
+    document.getElementById("report-roi").textContent = `${metrics.roi}%`;
+    document.getElementById("report-spend").textContent = money(metrics.spend);
+    document.getElementById("report-revenue").textContent = money(metrics.revenue);
+    document.getElementById("report-profit").textContent = `+${money(metrics.profit)}`;
+    document.getElementById("report-count").textContent = `${metrics.campaigns} камп. · ${metrics.ads} объявл.`;
+    reportShown = true;
+    render();
+    status.textContent = "Демо-отчёт готов · все финансовые показатели условные";
+    document.getElementById("report-title").focus({ preventScroll: true });
+    report.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  });
   restart.addEventListener("click", () => {
     if (state.status === "running") return;
+    reportShown = false;
     clearInterval(animationTimer);
     animationTimer = null;
     move(model.createLaunchDemo);
