@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="FB Autoload: рабочий проект автоматизации рекламных операций. Архитектура, восстановление после сбоев и разработка с AI.">
   <meta name="theme-color" content="#080b16">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ka4KKMq6GvOgQIQIlZegzCTc0scnKXcSicJyR0F5XQE='; style-src 'sha256-QuunDhOckP+Wt51ZeFARcUDxFKalKbnHaYxDmBwJSxQ='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>FB Autoload · Automation in motion</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y6QMaQ/j0KHF9AF5zyv/qADof6z424ENmTeDDsyBMGc='; style-src 'sha256-i6w5gvcy1fFzrTM9zPilLpN90Es8E8vXP4vh0nbU9pw='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>FB Autoload | Операционная система рекламных процессов</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMxNjIzMmMiLz48cGF0aCBkPSJNMTAgMjhWMTJoN3YxNk0yMyAyOFYxMmg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYWYzNmIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xNyAyMGgxMyIgc3Ryb2tlPSIjYmFmMzZiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K" type="image/svg+xml">
   <style>:root{--paper:#f5f5f0;--ink:#16232c;--muted:#626c71;--line:#d8dedb;--mint:#baf36b;--deep:#101c26;--panel:#182731;--green:#2d6846;--amber:#86540c;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 .working{color:#baf36b;background:#263b32}
@@ -131,19 +131,192 @@
 .report-foot>span:first-child{color:var(--mint)}
 @media(max-width:450px){.demo-report{padding:12px}.report-metrics{gap:4px}.report-metrics>div{padding:7px}.report-metrics dd{font-size:13px}.launch-actions{gap:8px}.launch-actions .button{flex-grow:1}}
 @media(prefers-reduced-motion:reduce){.demo-report,.report-bars progress{animation:none}}
+
+/* Product landing v3. Entire network is rendered locally; no external assets. */
+.startup-v3{--ink:#f3f5fa;--muted:#a1a8bc;--paper:#0e111a;--line:#232a38;--mint:#8be8d6;background:#080b10}
+.startup-v3 .wrap{width:min(1240px,calc(100% - 88px))}
+.startup-v3 .startup-header{height:68px;border-color:#1d2634;position:relative;z-index:5}
+.startup-header .brand{font-weight:620;letter-spacing:-.03em}.startup-header .brand i{font-size:9px;color:#8e94a6}
+.startup-v3 .startup-header nav{gap:26px;font-size:12px}
+.nav-cta{padding:9px 15px;border:1px solid #536074;border-radius:8px;font-size:12px;color:#e4e9f2;display:flex;align-items:center;gap:12px;white-space:nowrap;transition:background .2s}
+.nav-cta:hover{background:#1b2736}.nav-cta span{color:#8ce4d5}
+.neural-hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid #242d3b;min-height:calc(100svh - 68px);display:flex;align-items:center}
+.neural-halo{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 49%,#26305550 0%,#121a3020 37%,transparent 65%),radial-gradient(ellipse at 50% 100%,#1b453b20,transparent 58%);pointer-events:none}
+.hero-shell{padding:30px 0 23px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.hero-heading{position:relative;z-index:2;max-width:900px;margin-inline:auto}
+.system-eyebrow{display:flex;justify-content:center;align-items:center;gap:10px;font:10px var(--mono);letter-spacing:.14em;color:#a8b7cc;margin-bottom:13px}
+.live-dot{height:6px;width:6px;background:#a0f4dc;box-shadow:0 0 11px #74edcf;display:inline-block;border-radius:50%;flex:none;animation:dotPulse 2.4s ease-in-out infinite}
+@keyframes dotPulse{50%{opacity:.52;box-shadow:0 0 4px #74edcf}0%,100%{opacity:1}}
+.eyebrow-separator{width:3px;height:3px;background:#818d9d;border-radius:50%}
+.hero-heading h1{font-size:clamp(34px,4.7vw,72px);line-height:1.04;font-weight:600;letter-spacing:-.069em;margin:0;color:#f5f7fb;text-wrap:balance}
+.hero-heading h1 em{font-style:normal;color:#a3e8d7;background:linear-gradient(108deg,#f5f8ff 0%,#b1d0ff 35%,#8fead6 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-heading p{margin:14px auto 0;color:#a4aebe;font-size:clamp(13px,1.3vw,16px);line-height:1.6;max-width:560px}
+.neural-stage{position:relative;height:clamp(382px,46vh,510px);width:min(1060px,100%);margin:14px auto 8px;isolation:isolate}
+.neural-frame{position:absolute;inset:7px 0 32px;border:1px solid #242d3e64;border-radius:24px;pointer-events:none;background:radial-gradient(ellipse at center,#141e2e33,transparent 70%);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 85%,transparent)}
+.neural-frame i{position:absolute;width:18px;height:18px;border-color:#708aa2;border-style:solid;border-width:0}
+.neural-frame i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px;border-radius:8px 0 0}
+.neural-frame i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px;border-radius:0 8px 0 0}
+.neural-frame i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px;border-radius:0 0 0 8px}
+.neural-frame i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px;border-radius:0 0 8px}
+.network-caption{position:absolute;top:10px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;z-index:4;font:9px var(--mono);letter-spacing:.11em;color:#8798ae}
+.network-caption>span{display:flex;gap:8px;align-items:center}
+.network-toggle{color:#9eafc3;background:#0d1521;border:1px solid #324154;border-radius:5px;padding:5px 9px;font:10px var(--mono);cursor:pointer}
+.network-toggle:hover{color:white;border-color:#8fe5d3}.network-toggle[aria-pressed=true]{color:#a7eedc}
+.neural-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hub-orb{position:absolute;left:50%;top:46%;width:clamp(172px,22vw,256px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:1;display:grid;place-items:center;pointer-events:none}
+.hub-halo,.hub-ring{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.hub-halo{background:radial-gradient(circle,#111c2f 0%,#0b1720df 32%,#0b111a66 58%,transparent 73%);box-shadow:0 0 100px #527ca21b}
+.hub-ring{inset:11%;border:1px solid #42698260;box-shadow:inset 0 0 30px #4ba9ac12,0 0 50px #48a5c51e;animation:hubBreathe 5s ease-in-out infinite}
+@keyframes hubBreathe{50%{transform:scale(1.055);border-color:#a6e5e5bb;box-shadow:0 0 40px #79efd02b}}
+.hub-text{position:relative;width:72%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:50%;background:radial-gradient(ellipse,#0c1722f5,#0b141ee6 50%,transparent 74%);text-shadow:0 0 22px #9aebf43a;gap:6px}
+.hub-mark{color:#b4edec;width:36px;height:36px;filter:drop-shadow(0 0 9px #88e4e7)}
+.hub-text strong{font-size:clamp(17px,2.1vw,29px);letter-spacing:-.06em;line-height:1.1;white-space:nowrap;color:#e9fbff;font-weight:650}
+.hub-text small{color:#86c4cb;font:8px var(--mono);letter-spacing:.09em;white-space:nowrap}
+.network-node{position:absolute;display:flex;align-items:center;min-width:0;gap:11px;width:clamp(150px,19%,208px);height:61px;padding:10px 13px;background:linear-gradient(145deg,#172231,#0c141f);border:1px solid #33475b;border-radius:11px;text-align:left;transform:translateY(-50%);z-index:3;cursor:pointer;box-shadow:0 12px 25px #0005,inset 0 1px #ffffff08;transition:box-shadow .3s,border-color .3s,background .3s;color:#e7edf5}
+.network-node.left-node{left:2.5%}.network-node.right-node{right:2.5%}
+.network-node.node-top{top:22%}.network-node.node-mid{top:46%}.network-node.node-bottom{top:70%}
+.network-node.active,.network-node:hover{background:linear-gradient(145deg,#203643,#102128);border-color:#80e7d4;box-shadow:0 0 24px #70e8cf2b,inset 0 1px #b4e9eb15}
+.network-icon{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:8px;background:#263340;border:1px solid #465d72;font:600 16px system-ui;color:#b8d2ea}
+.network-node.active .network-icon{color:#b7f9e6;background:#1a3b3e;border-color:#518b88}
+.network-node>span:nth-child(2){min-width:0;flex:1}
+.network-node b{font-size:13px;letter-spacing:-.025em;display:block;white-space:nowrap;line-height:1.2}
+.network-node small{font-size:9px;color:#92a4bc;display:block;line-height:1.2;margin-top:5px;overflow-wrap:anywhere}
+.network-node>i{width:6px;height:6px;border-radius:50%;background:#789cab;flex:none;box-shadow:0 0 8px #80ced73a}
+.network-node.active>i{background:#a6f9dc;box-shadow:0 0 10px #8cf1cf}
+.network-inspector{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);width:min(80%,420px);text-align:center;z-index:4;padding:10px 11px;border:1px solid #2c414b;border-radius:11px;background:#09141adf;box-shadow:0 8px 32px #0006;display:grid;gap:4px}
+.network-inspector span{font:8px var(--mono);letter-spacing:.13em;color:#8dd8cb}
+.network-inspector b{font-size:12px;font-weight:550;line-height:1.3;color:#dce7ed}
+.network-inspector small{font-size:9px;color:#8396a8}
+.hero-actions{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:4px;z-index:4}
+.primary-cta,.secondary-cta{display:inline-flex;justify-content:center;align-items:center;gap:20px;border-radius:9px;padding:13px 20px;font-size:13px;font-weight:600;white-space:nowrap;line-height:1.4;transition:transform .2s,box-shadow .2s}
+.primary-cta{background:#a1eed9;color:#0c1a21;box-shadow:0 4px 34px #67e9c933}
+.primary-cta:hover{box-shadow:0 4px 36px #69e9ce66;transform:translateY(-2px)}
+.secondary-cta{background:#111925;border:1px solid #384859;color:#d3dce6}
+.secondary-cta:hover{border-color:#849fb2;transform:translateY(-2px)}
+.hero-bottom{width:100%;display:flex;justify-content:space-between;align-items:center;margin:25px 0 0;color:#75859a;font:9px var(--mono);letter-spacing:.06em;gap:6px}
+.hero-bottom>span:first-child{display:flex;align-items:center;gap:10px}.hero-bottom>span i{height:3px;width:3px;background:#657b88;border-radius:50%}
+.scroll-hint{color:#9eacbd;font-size:9px;white-space:nowrap}.scroll-hint>span{margin-left:5px;color:#99eaca}
+.section-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:28px}
+.section-intro h2{margin:0;max-width:760px;font-size:clamp(36px,4vw,56px);line-height:1.06!important;letter-spacing:-.06em!important}
+.section-intro p{max-width:325px;margin:0;color:#a2afbf;font-size:13px;line-height:1.7}
+.proof-section{padding:70px 0 48px}
+.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.proof-card{min-height:230px;padding:21px 20px;background:linear-gradient(150deg,#151f2c,#0f151e);border:1px solid #2b3b4c;border-radius:14px;position:relative;overflow:hidden}
+.proof-bars{background:radial-gradient(ellipse at 70% 15%,#2e555548,transparent 68%),linear-gradient(150deg,#17232d,#0f151e)}
+.proof-compare{background:radial-gradient(ellipse at 70% 15%,#433d6e55,transparent 68%),linear-gradient(150deg,#181d2b,#0f151e)}
+.proof-caption{font:9px var(--mono);color:#89a7b7;letter-spacing:.08em;margin-bottom:19px}
+.proof-card>strong{display:block;color:#b5eee9;font-size:clamp(33px,4vw,56px);font-weight:620;letter-spacing:-.07em;line-height:1}
+.proof-card h3{font-size:14px;font-weight:550;color:#e1e9f0;margin-top:10px;letter-spacing:-.02em}
+.proof-card p{font-size:11px;line-height:1.6;color:#9daabd;margin-top:10px}
+.proof-mini{height:42px;display:flex;align-items:end;gap:4px;margin-top:12px}
+.proof-mini i{flex:1;border-radius:2px 2px 0 0;background:linear-gradient(#72b4b1,#34616d);height:15%}
+.proof-mini.bars i:nth-child(2n){height:39%}.proof-mini.bars i:nth-child(3n){height:63%}.proof-mini.bars i:nth-child(5n){height:82%}.proof-mini.bars i:nth-child(9){height:100%;background:#a6e9d8}
+.proof-mini.dots{align-items:center}.proof-mini.dots i{flex:0 0 8px;height:8px;border-radius:50%;background:#86e6cf;box-shadow:0 0 7px #8ee8da66}.proof-mini.dots i:nth-child(n+7){opacity:.3}
+.proof-mini.report{align-items:center}.proof-mini.report i{height:16px;flex:1;border-radius:4px;border:1px solid #405b6e;background:#31465a}.proof-mini.report i:nth-child(n+5){background:#5b9e8c}
+.proof-mini.compare{display:grid;gap:5px;align-content:center}.proof-mini.compare i{display:none}.proof-mini.compare i:first-child,.proof-mini.compare i:nth-child(2){display:block;width:100%;height:5px;border-radius:3px;background:#665c91}.proof-mini.compare i:nth-child(2){width:6%;background:#a3f1cd}
+.proof-method{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid #253342;border-radius:10px;padding:15px 19px;margin-top:13px;color:#8296ab;font-size:11px}
+.proof-method span b{color:#e2eef5;font-size:15px;margin-right:3px;letter-spacing:-.04em}
+.proof-method details{flex:0 1 auto;max-width:100%}.proof-method summary{cursor:pointer;color:#a5e5d6}.proof-method details[open]{flex-basis:100%}.proof-method details p{line-height:1.6;max-width:850px;margin-top:9px}
+.workflow-section{border-top:1px solid #222d3b;min-height:0;padding:67px 0 55px!important}
+.workflow-section .hero-intro h2{font-size:clamp(32px,4.4vw,61px);letter-spacing:-.06em;line-height:1.09}
+.workflow-section .hero-intro h2 em{font-style:normal;color:#a1eee0}.workflow-section .hero-intro>p{font-size:15px}
+.workflow-feats{display:grid;gap:9px;font:10px var(--mono);color:#89b2ba;margin-top:25px}.workflow-feats b{font:13px system-ui;color:#bbc8d8;margin-left:12px}
+.startup-v3 .flowboard{background:#101a27;border-color:#35475a}
+.startup-v3 .benefit{padding-top:22px}
+.startup-v3 .saving-result,.startup-v3 .savings-controls{background:linear-gradient(150deg,#172730,#0e1720);border-color:#344454}
+.startup-v3 .section-label{color:#8fa4b7}
+.startup-v3 .architecture{border-top:1px solid #253242;padding-top:68px;padding-bottom:66px}
+.bento-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bento-card{background:linear-gradient(145deg,#17212d,#0e151e);border:1px solid #2e3e50;border-radius:14px;overflow:hidden;min-width:0;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.bento-card:hover{border-color:#567a80;transform:translateY(-3px)}
+.bento-card.wide{grid-column:span 2}
+.bento-visual{margin:13px 13px 0;background:radial-gradient(ellipse at right top,#24425230,transparent 70%),#0a111a;border:1px solid #2d4153;border-radius:9px;padding:12px;min-height:168px}
+.bento-top{display:flex;justify-content:space-between;gap:5px;align-items:center;color:#8ea6b9;font:8px var(--mono);letter-spacing:.05em;margin-bottom:13px}
+.active-pill{font:8px var(--mono);letter-spacing:0;border-radius:4px;color:#a6e5d4;border:1px solid #345951;background:#1a352f;padding:3px 4px}
+.bento-copy{padding:17px 18px 22px}
+.bento-copy>span{font:9px var(--mono);letter-spacing:.06em;color:#87abbd;display:block;margin-bottom:8px}
+.bento-copy h3{font-size:18px;color:#eef3f8;line-height:1.18;letter-spacing:-.035em;font-weight:560}
+.bento-copy p{font-size:12px;color:#9cb0c1;line-height:1.65;margin-top:9px}
+.queue-row{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #25303e;font:10px var(--mono);color:#a8becd}
+.queue-row>span{min-width:46px}.queue-row b{min-width:35px;text-align:right;font-size:9px;font-weight:500;color:#a1decf}.queue-row i{flex:1;height:9px;border-radius:3px;background:#223344}.queue-row i.done{background:linear-gradient(90deg,#2c7d7a,#81cbb3);box-shadow:0 0 7px #73dcd51a}.queue-row i.running{background:linear-gradient(90deg,#4778a0,#a8dae7);animation:softPulse 2s infinite}
+@keyframes softPulse{50%{opacity:.5}}
+.trace-row{display:flex;align-items:center;gap:5px;color:#a9bccb;font-size:9px;line-height:1.3;padding:6px 0;border-bottom:1px solid #24313f}
+.trace-row>i{width:5px;height:5px;background:#83dbc6;border-radius:50%;box-shadow:0 0 6px #87dbb8;flex:none}.trace-row>small{margin-left:auto;color:#8ce3c7}.trace-row.warn>i{background:#e5b97f;box-shadow:0 0 6px #ffcf88}.trace-row.warn>small{color:#e7be8a}
+.data-lanes{display:grid;grid-template-columns:59px 1fr 13px;gap:14px 5px;align-items:center;font-size:9px;color:#a0b3c5}.data-lanes>div{height:3px;background:linear-gradient(90deg,#435c8a,#94ead1);border-radius:3px;box-shadow:0 0 10px #aaf2da33}.data-lanes>b{color:#9de7ca}
+.notice-line{display:flex;align-items:center;gap:7px;border:1px solid #263d4a;border-radius:6px;padding:8px;margin:7px 0;font-size:9px}.notice-line>i{color:#a2ebd5;background:#294a44;border-radius:50%;width:21px;height:21px;display:grid;place-items:center;flex:none;font-style:normal}.notice-line:nth-child(3)>i{color:#f3c79c;background:#45382d}.notice-line div{min-width:0}.notice-line b{display:block;font-weight:600;color:#dce4ec}.notice-line small{display:block;color:#8ba1b4;margin-top:3px}
+.isolate-diagram{display:flex;align-items:center;justify-content:center;gap:6px;height:95px}.isolate-diagram>span{display:grid;place-items:center;color:#c5d8e6;font-size:10px;gap:4px;min-width:0}.isolate-diagram b{width:40px;height:40px;border:1px solid #577f91;border-radius:10px;display:grid;place-items:center;background:#172a38;color:#a2e3d6;font-size:15px}.isolate-diagram small{font-size:8px;color:#8da7b7}.isolate-core{padding:5px 6px;background:#26344b;border:1px solid #516679;border-radius:5px;color:#c5dbeb;font:9px var(--mono)}
+.scenario-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.scenario-options span{padding:10px 7px;border:1px solid #344858;background:#15212d;border-radius:7px;min-width:0}.scenario-options i{font:9px var(--mono);color:#83cabd}.scenario-options b{display:block;color:#dfeaf1;font-size:11px;margin:9px 0 4px;overflow-wrap:anywhere}.scenario-options small{color:#879dad;font-size:9px;line-height:1.25;display:block}
+.visual-disclaimer{color:#8795a7;font-size:11px;margin-top:19px}
+.startup-v3 .demo-section{background:#0d151e;border-color:#253441}
+.startup-v3 .demo-panel{background:#15202e;border-color:#34465a}
+.startup-v3 .button.primary{background:#99e6d3;color:#13212a}.startup-v3 .button.primary:hover{background:#b1fae8}
+.startup-v3 .demo-copy h2 span{color:#a0ebd6}
+.roadmap{padding:74px 0 72px}
+.roadmap-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:31px 0 26px}
+.roadmap-marker{position:relative;display:flex;gap:9px;align-items:center;font:9px var(--mono);color:#9fb0c2;letter-spacing:.05em;margin-bottom:12px}
+.roadmap-marker:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#698f94,#2a3646)}
+.roadmap-marker i{width:8px;height:8px;border-radius:50%;background:#8ee9ce;box-shadow:0 0 10px #8ee9ce66;flex:none}
+.roadmap-card.next .roadmap-marker i{background:#9e9bd7;box-shadow:0 0 8px #9e9bd755}
+.roadmap-body{height:calc(100% - 26px);padding:17px;border-radius:13px;border:1px solid #34465a;background:linear-gradient(145deg,#16222c,#101722)}
+.roadmap-badge{display:inline-flex;border:1px solid #41675f;border-radius:4px;padding:4px 6px;font:8px var(--mono);letter-spacing:.04em;color:#9ce7cb;background:#142b29;line-height:1.3}
+.roadmap-card.next .roadmap-badge,.vision-card .roadmap-badge{color:#c4c6ff;background:#262540;border-color:#4a4b70}
+.roadmap-body h3{font-size:18px;line-height:1.2;font-weight:570;letter-spacing:-.03em;color:#e6ecf5;margin-top:13px}
+.roadmap-body p{font-size:11px;line-height:1.58;color:#a1b1c2;margin:8px 0 15px}
+.roadmap-body ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.roadmap-body li{font-size:10px;color:#aec1cb;line-height:1.35;display:flex;gap:7px}
+.roadmap-body li:before{content:"+";color:#97dec9;font:10px var(--mono)}
+.roadmap-card.next li:before{content:"○";color:#afb6f2}
+.vision-card{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;background:radial-gradient(ellipse at 20% 20%,#2c3c4d99,transparent 60%),linear-gradient(130deg,#141c29,#111a28);border:1px solid #475b70;border-radius:18px;padding:28px 32px;box-shadow:0 16px 70px #0003}
+.vision-copy h3{font-size:clamp(24px,3vw,38px);font-weight:570;letter-spacing:-.05em;line-height:1.04;color:#f0f3f9;margin:17px 0}.vision-copy h3 span{color:#a5e4d7;display:block}
+.vision-copy p{font-size:13px;color:#adbdcc;line-height:1.7;margin-bottom:12px}.vision-copy .vision-note{font-size:11px;color:#8d9fb5}
+.vision-flow{display:grid;gap:4px;width:100%;max-width:335px;justify-self:center}
+.vision-node{display:grid;grid-template-columns:23px 1fr;gap:3px 9px;align-items:center;padding:9px 11px;background:#111b29;border:1px solid #46566c;border-radius:8px;text-align:left}
+.vision-node i{grid-row:span 2;font:10px var(--mono);color:#a8e7d5}.vision-node b{font-size:13px;line-height:1.2;color:#deecf1}.vision-node small{font-size:10px;color:#9cb1c2}
+.vision-arrow{color:#a5e7db;font-size:13px;text-align:center;line-height:1}
+.startup-v3 .role-section{background:linear-gradient(130deg,#101d28,#152f2c);border-color:#344b53}
+.startup-v3 :focus-visible{outline:2px solid #9de7d7}
+@media(min-width:1440px){.hero-shell{padding-top:42px}.neural-stage{height:clamp(420px,46vh,540px)}}
+@media(max-width:1050px){.startup-v3 .wrap{width:calc(100% - 48px)}.startup-v3 .startup-header nav{gap:18px}.proof-card{padding:18px 16px}.proof-card>strong{font-size:38px}.bento-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bento-card.wide{grid-column:span 2}.roadmap-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.roadmap-body{min-height:178px}}
+@media(max-width:800px){.startup-v3 .wrap{width:calc(100% - 32px)}.startup-v3 .startup-header{height:60px}.startup-v3 .startup-header nav{display:none}.nav-cta{margin-left:auto}.neural-hero{min-height:calc(100svh - 60px)}.hero-heading h1{font-size:clamp(32px,7vw,55px)}.hero-shell{padding:27px 0 18px}.hero-heading p{margin-top:11px}.neural-stage{height:390px}.network-node{width:25%;padding:8px;gap:6px;height:53px}.network-node.left-node{left:1%}.network-node.right-node{right:1%}.network-icon{width:25px;height:25px;font-size:13px}.network-node b{font-size:11px}.network-node small{font-size:8px}.network-node>i{display:none}.hub-orb{width:clamp(120px,24vw,200px)}.hub-mark{width:27px;height:27px}.hub-text small{font-size:6px}.hub-text strong{font-size:clamp(15px,3vw,23px)}.hero-bottom{margin-top:21px;font-size:8px}.hero-bottom>span:last-child{display:none}.proof-section{padding:45px 0 32px}.proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.proof-card{min-height:205px}.section-intro{display:block;margin-bottom:22px}.section-intro p{margin-top:13px;max-width:600px}.workflow-section{padding:40px 0!important}.bento-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bento-card.wide{grid-column:span 2}.vision-card{grid-template-columns:1fr;padding:20px;gap:12px}.vision-flow{max-width:none}.roadmap{padding:48px 0}.startup-v3 .architecture{padding:42px 0}}
+@media(max-width:450px){.startup-v3 .wrap{width:calc(100% - 26px)}.startup-v3 .startup-header .brand{font-size:15px}.nav-cta{font-size:10px;padding:7px 9px;gap:6px}.hero-heading h1{font-size:32px}.hero-heading p{font-size:12px}.neural-stage{height:368px;margin-top:10px;margin-bottom:5px}.network-caption{font-size:7px;left:5px;right:5px}.network-node{width:30%;height:47px;border-radius:8px;padding:6px 5px;gap:5px}.network-icon{width:22px;height:22px;font-size:11px;border-radius:6px}.network-node b{font-size:10px}.network-node small{font-size:7px;margin-top:3px}.hub-orb{width:116px}.hub-text strong{font-size:14px}.hub-mark{width:24px;height:24px}.hub-text small{font-size:4.7px}.network-inspector{bottom:2.6%;width:85%;padding:8px}.network-inspector b{font-size:10px}.network-inspector small{font-size:8px}.primary-cta,.secondary-cta{font-size:11px;gap:9px;padding:11px 13px}.hero-bottom{font-size:7px;margin-top:17px}.hero-bottom>span:first-child{gap:5px}.scroll-hint{font-size:8px}.proof-card{padding:15px 12px;min-height:200px}.proof-card>strong{font-size:34px}.proof-card h3{font-size:12px}.proof-card p{font-size:10px}.proof-caption{font-size:7px}.proof-method{padding:11px;gap:8px}.bento-grid{grid-template-columns:1fr}.bento-card.wide{grid-column:span 1}.bento-visual{min-height:148px}.roadmap-track{grid-template-columns:1fr}.roadmap-body{min-height:0}.roadmap-marker:after{max-width:80px}}
+@media(prefers-reduced-motion:reduce){.startup-v3 *, .startup-v3 *::before,.startup-v3 *::after{animation:none!important;transition:none!important}}
+.network-paused .hub-ring,.network-paused .live-dot{animation-play-state:paused}
+/* A concept radar: visual explanation of future public-source research. */
+.vision-console{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:10px;align-items:stretch}
+.radar-console{padding:10px 9px;border:1px solid #3e5868;border-radius:10px;display:flex;flex-direction:column;justify-content:center;min-width:0;background:radial-gradient(ellipse at 50% 50%,#1b4e4738,transparent 64%),#09121a}
+.radar-title{display:flex;justify-content:space-between;align-items:center;gap:4px;color:#a5c1c6;font:6.5px var(--mono);letter-spacing:.03em;white-space:nowrap;flex-wrap:wrap}
+.radar-title span{display:flex;align-items:center;gap:5px}.radar-title small{font-size:7px;color:#a6b0d1}
+.radar-plot{position:relative;isolation:isolate;width:100%;aspect-ratio:1;border:1px solid #567f78;border-radius:50%;overflow:hidden;margin:17px auto;background:repeating-radial-gradient(circle,#9ee6ce28 0 1px,transparent 1px 21%),radial-gradient(circle,#203c3b66,transparent 70%)}
+.radar-cross{position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.6%,#6aa09744 50%,transparent 50.4%),linear-gradient(0deg,transparent 49.6%,#6aa09744 50%,transparent 50.4%);pointer-events:none}
+.radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 277deg,#5fd0ba0c 310deg,#7ce8c040 355deg,#c8ffe3a0 360deg);animation:radarSpin 6s linear infinite;transform-origin:center}
+@keyframes radarSpin{to{transform:rotate(360deg)}}
+.radar-blip{position:absolute;background:#9cf4cb;box-shadow:0 0 8px #9cf4cb;width:5px;height:5px;border-radius:50%;z-index:2;animation:radarBlink 6s ease-out infinite}
+.radar-blip.b1{top:29%;left:58%;animation-delay:-.2s}.radar-blip.b2{top:60%;left:72%;animation-delay:1.9s}.radar-blip.b3{top:77%;left:39%;animation-delay:3s}.radar-blip.b4{top:42%;left:25%;animation-delay:4s}.radar-blip.b5{top:20%;left:40%;animation-delay:5s}
+@keyframes radarBlink{0%,100%{opacity:.54}20%{opacity:1;box-shadow:0 0 13px #c3ffe5}55%{opacity:.27}}
+.radar-caption{display:flex;flex-direction:column;gap:6px;color:#8aa8b2;font:7px var(--mono)}.radar-caption span:first-child{display:flex;align-items:center;gap:4px}.radar-caption span i{width:4px;height:4px;border-radius:50%;background:#a1e9d1}
+.vision-console .vision-flow{max-width:none;gap:4px}
+.vision-node{position:relative;overflow:hidden}.vision-node:after{content:"";position:absolute;left:0;top:0;width:58%;height:100%;background:linear-gradient(90deg,transparent,#a1e8d120,transparent);transform:translateX(-110%);animation:visionPass 8s linear infinite;pointer-events:none}
+.vision-node:nth-child(3):after{animation-delay:2s}.vision-node:nth-child(5):after{animation-delay:4s}.vision-node:nth-child(7):after{animation-delay:6s}
+@keyframes visionPass{0%,74%{transform:translateX(-110%)}88%,100%{transform:translateX(185%)}}
+@media(max-width:1050px){.vision-console{grid-template-columns:1fr}.radar-console{display:grid;grid-template-columns:1fr 100px;gap:8px;align-items:center}.radar-plot{grid-row:span 2;margin:0}.radar-title{font-size:8px}.radar-caption{font-size:8px}}
+@media(max-width:800px){.vision-console{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.radar-console{display:flex;gap:3px}.radar-plot{max-width:160px;margin:9px auto}}
+@media(max-width:450px){.vision-console{grid-template-columns:1fr}.radar-console{display:grid;grid-template-columns:1fr 105px;gap:8px}.radar-plot{margin:0}.radar-title{font-size:8px}}
 </style>
 </head>
-<body class="showcase-v2">
+<body class="showcase-v2 startup-v3">
 <a class="skip" href="#main">К содержанию</a>
-<header class="header wrap"><a class="brand" href="#" aria-label="FB Autoload — начало"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMxNjIzMmMiLz48cGF0aCBkPSJNMTAgMjhWMTJoN3YxNk0yMyAyOFYxMmg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYWYzNmIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xNyAyMGgxMyIgc3Ryb2tlPSIjYmFmMzZiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K" width="32" height="32" alt=""><span>FB Autoload</span><i>v.2026</i></a><nav aria-label="Разделы"><a href="#flow">Как работает</a><a href="#savings">Экономия</a><a href="#demo">Попробовать</a></nav><span class="header-chip"><i></i> CASE STUDY</span></header>
+<header class="header wrap startup-header"><a class="brand" href="#" aria-label="FB Autoload: начало"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMxNjIzMmMiLz48cGF0aCBkPSJNMTAgMjhWMTJoN3YxNk0yMyAyOFYxMmg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYWYzNmIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xNyAyMGgxMyIgc3Ryb2tlPSIjYmFmMzZiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K" width="32" height="32" alt=""><span>FB Autoload</span><i>2026</i></a><nav aria-label="Разделы"><a href="#architecture">Возможности</a><a href="#scale">Результаты</a><a href="#roadmap">Roadmap</a><a href="#demo">Демо</a></nav><a class="nav-cta" href="#demo">Открыть демо <span>↗</span></a></header>
 <main id="main">
-<section class="hero-v2 wrap" id="flow" aria-labelledby="hero-title">
-  <div class="hero-intro"><div class="eyebrow"><span class="led"></span> AUTONOMOUS WORKFLOW · ИНЖЕНЕРНЫЙ КЕЙС</div>
-  <h1 id="hero-title">От задачи<br><em>к результату.</em></h1>
-  <p>Автоматизация рекламных операций. Один план, несколько интеграций и контроль результата даже при сбоях.</p>
-  <a class="v2-button" href="#savings">Посчитать экономию <span>↘</span></a>
-  <div class="hero-proof"><span>102k<span class="unit">+</span><small>строк исходников</small></span><span>355<small>файлов</small></span><span>6<small>интеграций*</small></span></div></div>
-  <div class="flowboard" id="flowboard" data-phase="0" data-playing="true" aria-label="Анимированная схема автоматизации">
+<section class="neural-hero" id="home" aria-labelledby="main-title"><div class="neural-halo" aria-hidden="true"></div><div class="hero-shell wrap">
+<div class="hero-heading"><div class="system-eyebrow"><span class="live-dot"></span> ИНЖЕНЕРНЫЙ ПРОДУКТ <span class="eyebrow-separator"></span> 2026</div><h1 id="main-title">Реклама в режиме <em>автоматизации.</em></h1><p>Одна система координирует запуск, исполнение, восстановление и отчётность.</p></div>
+<div id="neural-stage" class="neural-stage" aria-label="Сеть шести интеграций FB Autoload">
+<div class="neural-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="network-caption"><span><i class="live-dot"></i> СХЕМА АРХИТЕКТУРЫ</span><button type="button" class="network-toggle" id="network-toggle" aria-pressed="false">Пауза Ⅱ</button></div><canvas id="neural-canvas" class="neural-canvas" aria-hidden="true"></canvas>
+<div class="hub-orb" id="neural-hub"><div class="hub-halo"></div><div class="hub-ring"></div><div class="hub-text"><svg viewBox="0 0 42 42" class="hub-mark" aria-hidden="true"><path d="M21 2l5.8 12.2L40 21l-13.2 6.8L21 40l-5.8-12.2L2 21l13.2-6.8z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M21 10v22M10 21h22" stroke="currentColor" stroke-width="1.5"/></svg><strong>FB Autoload</strong><small>ORCHESTRATION CORE</small></div></div><button class="network-node left-node node-top active" data-network="meta" type="button" aria-pressed="true"><span class="network-icon">∞</span><span><b>Meta</b><small>Marketing API</small></span><i></i></button><button class="network-node left-node node-mid " data-network="profiles" type="button" aria-pressed="false"><span class="network-icon">A</span><span><b>AdsPower</b><small>Рабочие профили</small></span><i></i></button><button class="network-node left-node node-bottom " data-network="browser" type="button" aria-pressed="false"><span class="network-icon">D</span><span><b>Dolphin</b><small>Рабочие профили</small></span><i></i></button><button class="network-node right-node node-top " data-network="tracker" type="button" aria-pressed="false"><span class="network-icon">K</span><span><b>Keitaro</b><small>Атрибуция</small></span><i></i></button><button class="network-node right-node node-mid " data-network="pwa" type="button" aria-pressed="false"><span class="network-icon">P</span><span><b>PWA Partners</b><small>Данные приложений</small></span><i></i></button><button class="network-node right-node node-bottom " data-network="telegram" type="button" aria-pressed="false"><span class="network-icon">↗</span><span><b>Telegram</b><small>Отчёты и события</small></span><i></i></button>
+<div class="network-inspector" aria-live="polite"><span id="network-name">META / MARKETING API</span><b id="network-detail">Создание и проверка рекламных объектов</b><small>Выберите узел, чтобы увидеть его роль.</small></div></div>
+<div class="hero-actions"><a class="primary-cta" href="#demo">Испытать систему <span>↗</span></a><a class="secondary-cta" href="#flow">Как это работает <span>↓</span></a></div>
+<div class="hero-bottom"><span>6 интеграций <i></i> 2 независимых контура</span><a href="#scale" class="scroll-hint">ПРОЛИСТАТЬ <span>↓</span></a><span>Схема, не live-телеметрия</span></div></div></section>
+<section class="proof-section wrap" id="scale" aria-labelledby="proof-title"><div class="section-label"><span>01 / IMPACT</span><span>РЕАЛЬНЫЕ ДАННЫЕ ПРОЕКТА</span></div><div class="section-intro"><h2 id="proof-title">Автоматизация в цифрах.</h2><p>Рабочие журналы, а не цифры из демонстрации.</p></div><div class="proof-grid"><article class="proof-card proof-bars"><div class="proof-caption">WORKFLOW RUNS</div><strong>2 434</strong><h3>Выполненных процессов</h3><div class="proof-mini bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>С 24 сентября по 24 декабря 2026.</p></article><article class="proof-card proof-dots"><div class="proof-caption">EXECUTION STEPS</div><strong>15 900</strong><h3>Завершённых этапов</h3><div class="proof-mini dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>За тот же период, из журналов двух контуров.</p></article><article class="proof-card proof-report"><div class="proof-caption">REPORTING</div><strong>123</strong><h3>Доставленных отчёта</h3><div class="proof-mini report" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>За доступную историю, включая частичные данные.</p></article><article class="proof-card proof-compare"><div class="proof-caption">OPERATOR TIME / ОЦЕНКА</div><strong>94–97%</strong><h3>Меньше ручной работы</h3><div class="proof-mini compare" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>17–34 расчётных часа вместо примерно 1 часа участия. Экономия 16–33 часа.</p></article></div><div class="proof-method"><span><b>102 тыс.</b> строк прикладных исходников</span><span><b>355</b> файлов</span><span><b>50</b> операций за день в рабочем кейсе</span><details><summary>Как считали</summary><p>Срез на <time datetime="2026-12-24">24.12.2026</time>: 2 434 завершённых записи процессов и 15 900 этапов за три месяца. Кейс экономии: 50 запусков на 42 уникальных объектах; ручная скорость по оценке оператора 10–20 объектов за 8 часов. Получаем 17–34 часа, при примерно часе участия. Это оценка, не хронометраж.</p><p>Масштаб закрытого приложения, не размер этой страницы: 102 272 физические строки в 355 прикладных файлах (≈102 тыс.). Включены комментарии и пустые строки, исключены тесты, зависимости, исследовательские файлы, медиа, данные и сборки. 6 интеграций: Meta, AdsPower, Dolphin, Keitaro, PWA Partners, Telegram. Объём кода не является метрикой экономии.</p></details></div></section>
+<section class="hero-v2 workflow-section wrap" id="flow" aria-labelledby="hero-title"><div class="hero-intro"><div class="eyebrow"><span class="led"></span> 02 / WORKFLOW ENGINE</div><h2 id="hero-title">От задачи<br><em>к результату.</em></h2><p>Один план, шесть интеграций, контроль состояния на каждом шаге. Даже когда внешняя система не отвечает.</p><a class="v2-button" href="#savings">Посчитать экономию <span>↘</span></a><div class="workflow-feats"><span>01 <b>Проверка</b></span><span>02 <b>Исполнение</b></span><span>03 <b>Восстановление</b></span></div></div>  <div class="flowboard" id="flowboard" data-phase="0" data-playing="true" aria-label="Анимированная схема автоматизации">
     <div class="board-top"><span><i class="led"></i> WORKFLOW CONTROL</span><span class="demo-indicator">СИМУЛЯЦИЯ</span></div>
     <div class="flow-canvas">
       <div class="canvas-floor"></div>
@@ -180,7 +353,7 @@
   </div>
 </section>
 <section class="benefit wrap" id="savings" aria-labelledby="save-title">
- <div class="section-label"><span>02 / HUMAN TIME</span><span>КАЛЬКУЛЯТОР · НЕ ФАКТИЧЕСКИЙ ЗАМЕР</span></div>
+ <div class="section-label"><span>03 / HUMAN TIME</span><span>КАЛЬКУЛЯТОР · НЕ ФАКТИЧЕСКИЙ ЗАМЕР</span></div>
  <div class="savings-grid">
   <div class="saving-result"><div class="eyebrow" id="savings-label">ПОТЕНЦИАЛЬНАЯ ЭКОНОМИЯ</div><h2 id="save-title">Время возвращается<br>к человеку.</h2><div class="hours-value"><span id="saved-hours">42,7</span><small>ч / 4 недели</small></div><p><strong id="saved-days">5,3 рабочих дня</strong> <span id="savings-note">на эксперименты, аналитику и улучшение продукта.</span></p><div class="comparison"><div><span>Ручная работа</span><strong id="manual-hours">53,3 ч</strong></div><progress id="manual-bar" value="100" max="100" aria-label="Ручная работа"></progress><div><span>С автоматизацией</span><strong id="auto-hours">10,7 ч</strong></div><progress id="auto-bar" value="20" max="100" aria-label="Активная работа с автоматизацией"></progress></div></div>
   <div class="savings-controls"><div class="control-head"><span>ВАШ СЦЕНАРИЙ</span><span class="demo-indicator">ИЗМЕНЯЙТЕ</span></div><label for="job-volume">Задач в неделю <output id="volume-label" for="job-volume">40</output></label><input id="job-volume" type="range" min="5" max="200" value="40" step="5">
@@ -189,9 +362,10 @@
   <div class="calc-note">Пример на условных вводных. Формула: задачи × (ручные минуты − активные минуты) × 4 / 60. Не измеренный эффект проекта; ожидание API не считается активной работой.</div></div>
  </div>
 </section>
-    <section class="demo-section" id="demo" aria-labelledby="demo-title">
+    <section class="architecture wrap" id="architecture" aria-labelledby="architecture-title"><div class="section-label"><span>04 / CAPABILITIES</span><span>РАБОЧИЕ ВОЗМОЖНОСТИ</span></div><div class="section-intro"><h2 id="architecture-title">Целый операционный контур.</h2><p>Не набор макросов. Система со своим состоянием, очередью и контролем результата.</p></div><div class="bento-grid"><article class="bento-card wide"><div class="bento-visual"><div class="bento-top"><span>QUEUE / EXECUTION</span><span class="active-pill">СХЕМА</span></div><div class="queue-row"><span>Job 01</span><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><b>100%</b></div><div class="queue-row"><span>Job 02</span><i class="done"></i><i class="done"></i><i class="running"></i><i></i><b>75%</b></div><div class="queue-row"><span>Job 03</span><i class="done"></i><i class="running"></i><i></i><i></i><b>50%</b></div></div><div class="bento-copy"><span>01 / ORCHESTRATION</span><h3>Параллельное исполнение</h3><p>Очереди, планирование, сохранение прогресса. Оператор управляет задачами, а не десятками одинаковых действий.</p></div></article><article class="bento-card "><div class="bento-visual"><div class="bento-top"><span>RECOVERY / TRACE</span><span class="active-pill">СХЕМА</span></div><div class="trace-row"><i></i> Запрос отправлен <small>✓</small></div><div class="trace-row warn"><i></i> Ответ не получен <small>!</small></div><div class="trace-row"><i></i> Состояние сверено <small>✓</small></div><div class="trace-row"><i></i> Продолжение с шага <small>✓</small></div></div><div class="bento-copy"><span>02 / RELIABILITY</span><h3>Восстановление после сбоев</h3><p>Сначала сверка состояния внешней системы, потом повтор. Без слепого дублирования записей.</p></div></article><article class="bento-card "><div class="bento-visual"><div class="bento-top"><span>DATA / SYNC</span><span class="active-pill">СХЕМА</span></div><div class="data-lanes"><span>Расходы</span><div></div><b>✓</b><span>События</span><div></div><b>✓</b><span>Результаты</span><div></div><b>✓</b></div></div><div class="bento-copy"><span>03 / DATA</span><h3>Единая отчётность</h3><p>Сбор и сопоставление информации из источников. Частичные данные видны отдельно, а не превращаются в ноль.</p></div></article><article class="bento-card "><div class="bento-visual"><div class="bento-top"><span>NOTIFICATIONS</span><span class="active-pill">СХЕМА</span></div><div class="notice-line"><i>✓</i><div><b>Задача выполнена</b><small>Отчёт собран</small></div></div><div class="notice-line"><i>!</i><div><b>Требуется внимание</b><small>Проверка доступа</small></div></div></div><div class="bento-copy"><span>04 / OBSERVABILITY</span><h3>Контроль и уведомления</h3><p>Ошибки, результаты и статусы доставляются в Telegram. Не нужно постоянно открывать интерфейс.</p></div></article><article class="bento-card "><div class="bento-visual"><div class="bento-top"><span>ISOLATED STATE</span><span class="active-pill">СХЕМА</span></div><div class="isolate-diagram"><span><b>A</b><small>Контур A</small></span><div class="isolate-core">CORE</div><span><b>B</b><small>Контур B</small></span></div></div><div class="bento-copy"><span>05 / ARCHITECTURE</span><h3>Изоляция данных</h3><p>Два независимых рабочих контура с общим ядром, отдельным состоянием и конфигурацией.</p></div></article><article class="bento-card wide"><div class="bento-visual"><div class="bento-top"><span>SCENARIO SELECTOR</span><span class="active-pill">СХЕМА</span></div><div class="scenario-options"><span><i>01</i><b>Прямой</b><small>Базовый workflow</small></span><span><i>02</i><b>Многоязычный</b><small>Локализация</small></span><span><i>03</i><b>Каталожный</b><small>Данные товаров</small></span></div></div><div class="bento-copy"><span>06 / CONFIGURABLE</span><h3>Сценарии вместо ручных операций</h3><p>Единая форма параметров описывает разные сценарии. Общий движок остаётся тем же.</p></div></article></div><div class="tech-stack"><span>Node.js</span><span>JavaScript</span><span>SQLite</span><span>REST API</span><span>MCP</span><span>Playwright</span></div><p class="visual-disclaimer">Иллюстративные карточки возможностей. Не текущие задания или рабочие данные.</p></section>
+<section class="demo-section" id="demo" aria-labelledby="demo-title">
       <div class="wrap">
-        <div class="section-label"><span>03 / ПРАКТИКА</span><span>OFFLINE SIMULATION</span></div>
+        <div class="section-label"><span>05 / EXPERIENCE</span><span>OFFLINE SIMULATION</span></div>
         <div class="demo-grid launch-grid">
           <div class="demo-copy"><h2 id="demo-title">Возьмите<br>управление<br><span>на себя.</span></h2><p>Пройдите один сценарий самостоятельно. Выбор → план → подтверждение → результат → отчёт.</p><ol class="demo-story"><li><span>01</span> Кампания и страна</li><li><span>02</span> Выбранные креативы</li><li><span>03</span> Готовые кабинеты</li><li><span>04</span> План → запуск → отчёт</li></ol><div class="boundary-note">Упрощённая симуляция, не рабочий интерфейс. Все данные вымышлены. Ничего не загружается в Meta, деньги не списываются. Время выполнения условное.</div></div>
           <div class="demo-panel launch-panel" id="launch-demo" data-step="campaign" data-status="draft">
@@ -235,19 +409,8 @@
       </div>
     </section>
 
-<section class="architecture wrap" id="architecture" aria-labelledby="architecture-title">
- <div class="section-label"><span>04 / ENGINEERING</span><span>SHARED CODE · SEPARATE STATE</span></div>
- <h2 id="architecture-title">Архитектура с запасом.</h2>
- <div class="feature-grid"><article><div class="feature-icon">◈</div><h3>Очередь</h3><p>План и состояние каждого задания.</p><div class="mini-queue"><i></i><i></i><i></i><i></i><i></i></div></article><article><div class="feature-icon">↺</div><h3>Восстановление</h3><p>Сначала сверка, затем следующий шаг.</p><div class="mini-check"><span>CHECKPOINT</span><b>✓</b><span>RESUME</span></div></article><article><div class="feature-icon">▥</div><h3>Отчётность</h3><p>Результат по объектам и источникам.</p><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></article></div>
- <div class="tech-stack"><span>Node.js</span><span>JavaScript</span><span>SQLite</span><span>REST API</span><span>MCP</span><span>Playwright</span></div>
-</section>
-<section class="project-scale wrap" id="scale" aria-labelledby="scale-title">
- <div class="section-label"><span>05 / SCALE</span><span>Срез на 24 декабря 2026</span></div>
- <h2 id="scale-title">Масштаб проекта</h2><p>Не размер этой страницы, а закрытое приложение за ней.</p>
- <dl class="scale-metrics"><div><dt>Строк исходников</dt><dd class="scale-value">≈102 тыс.</dd><dd class="scale-detail">355 файлов в прикладном контуре</dd></div><div><dt>Интеграции*</dt><dd class="scale-value">6</dd><dd class="scale-detail">Meta, AdsPower, Dolphin, Keitaro, PWA Partners, Telegram</dd></div><div><dt>Сценарии запуска</dt><dd class="scale-value">3</dd><dd class="scale-detail">Прямой · многоязычный · каталожный</dd></div><div><dt>Изоляция данных</dt><dd class="scale-value">2</dd><dd class="scale-detail">Базовые рабочие контуры на общем ядре</dd></div></dl>
- <p class="scale-method">Срез исходников на <time datetime="2026-12-24">24 декабря 2026</time>: 102 272 физические строки в 355 отслеживаемых прикладных файлах (ядро, интерфейс, серверы, интеграции, расширения). Включены комментарии и пустые строки, исключены тесты, зависимости, исследовательские файлы, медиа, данные и сборки. *Шесть интеграций и два базовых контура ранее подтверждены в описании проекта. Объём кода не является метрикой экономии.</p>
-</section>
-<section class="role-section" id="role" aria-labelledby="role-title"><div class="wrap role-v2"><div><span class="eyebrow">06 / МОЙ ВКЛАД</span><h2 id="role-title">От рабочей проблемы<br>до работающего продукта.</h2><p>Никита Борисов · AI Automation Developer</p></div><div class="role-cards"><span>01 <b>Формализую бизнес-логику</b></span><span>02 <b>Проектирую процессы и архитектуру</b></span><span>03 <b>Работаю с Claude Code и Codex</b></span><span>04 <b>Проверяю на реальных сценариях</b></span></div></div></section>
+<section class="roadmap wrap" id="roadmap" aria-labelledby="roadmap-title"><div class="section-label"><span>06 / ROADMAP</span><span>РАЗВИТИЕ ПРОДУКТА</span></div><div class="section-intro"><h2 id="roadmap-title">От автоматизации<br>к платформе.</h2><p>Реализованное отделено от планов развития.</p></div><div class="roadmap-track"><article class="roadmap-card shipped"><div class="roadmap-marker"><i></i><span>01 / FOUNDATION</span></div><div class="roadmap-body"><span class="roadmap-badge">РЕАЛИЗОВАНО</span><h3>Единый движок</h3><p>Интеграции, очередь и проверка входных условий.</p><ul><li>Многоэтапные задачи</li><li>Интеграции с API</li><li>Сохранение состояния</li></ul></div></article><article class="roadmap-card shipped"><div class="roadmap-marker"><i></i><span>02 / OPERATIONS</span></div><div class="roadmap-body"><span class="roadmap-badge">РЕАЛИЗОВАНО</span><h3>Контроль результата</h3><p>Рабочие контуры, восстановление и отчёты.</p><ul><li>Проверка перед повтором</li><li>Сверка данных</li><li>Telegram-уведомления</li></ul></div></article><article class="roadmap-card next"><div class="roadmap-marker"><i></i><span>03 / CHANNELS</span></div><div class="roadmap-body"><span class="roadmap-badge">В ПЛАНАХ</span><h3>Мультиканальный движок</h3><p>Новые рекламные интеграции через официальные API и MCP там, где он доступен.</p><ul><li>TikTok Ads · MCP / API</li><li>Google Ads · API</li><li>X Ads · Telegram Ads</li></ul></div></article><article class="roadmap-card next"><div class="roadmap-marker"><i></i><span>04 / CREATIVE STUDIO</span></div><div class="roadmap-body"><span class="roadmap-badge">В ПЛАНАХ</span><h3>AI-производство</h3><p>Генерация изображений и видео на основе задачи, кампании и брифа.</p><ul><li>Image / Video AI</li><li>Генерация вариантов</li><li>Оркестрация тестов</li></ul></div></article></div>
+<article class="vision-card"><div class="vision-copy"><span class="roadmap-badge">05 / КЛЮЧЕВАЯ КОНЦЕПЦИЯ · В ПЛАНАХ</span><h3>Competitive Intelligence<span> → Creative Engine</span></h3><p>Поиск и учёт конкурентов. Мониторинг публичных рекламных библиотек, продуктов и воронок. От изучения работающих подходов к собственным креативным гипотезам, фото, видео и посадочным сценариям.</p><p class="vision-note">Исследование публичных источников, создание оригинальных вариаций на основе паттернов и проверка результатов. Не копирование чужих материалов.</p></div><div class="vision-console"><div class="radar-console" aria-label="Иллюстрация будущего поиска конкурентов"><div class="radar-title"><span><i class="live-dot"></i> COMPETITOR RADAR</span><small>КОНЦЕПТ</small></div><div class="radar-plot" aria-hidden="true"><div class="radar-sweep"></div><i class="radar-blip b1"></i><i class="radar-blip b2"></i><i class="radar-blip b3"></i><i class="radar-blip b4"></i><i class="radar-blip b5"></i><div class="radar-cross"></div></div><div class="radar-caption"><span><i></i> Публичные источники</span><span>SCAN / CONCEPT</span></div></div><div class="vision-flow" aria-label="Планируемая цепочка конкурентной аналитики"><div class="vision-node"><i>01</i><b>Radar</b><small>Поиск конкурентов</small></div><span class="vision-arrow">↓</span><div class="vision-node"><i>02</i><b>Library</b><small>Материалы и паттерны</small></div><span class="vision-arrow">↓</span><div class="vision-node"><i>03</i><b>Generate</b><small>Фото · видео · воронки</small></div><span class="vision-arrow">↓</span><div class="vision-node"><i>04</i><b>Test & learn</b><small>Гипотезы и результаты</small></div></div></div></article><p class="visual-disclaimer">Roadmap отражает планы развития, без обещания сроков или готовности.</p></section><section class="role-section" id="role" aria-labelledby="role-title"><div class="wrap role-v2"><div><span class="eyebrow">07 / CREATOR</span><h2 id="role-title">Разработано вокруг реальных задач.</h2><p>Никита Борисов · AI Automation Developer</p></div><div class="role-cards"><span>01 <b>Формализую бизнес-логику</b></span><span>02 <b>Проектирую процессы и архитектуру</b></span><span>03 <b>Работаю с Claude Code и Codex</b></span><span>04 <b>Проверяю на реальных сценариях</b></span></div></div></section>
 </main><footer class="wrap"><a class="brand" href="#"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMxNjIzMmMiLz48cGF0aCBkPSJNMTAgMjhWMTJoN3YxNk0yMyAyOFYxMmg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYWYzNmIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xNyAyMGgxMyIgc3Ryb2tlPSIjYmFmMzZiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K" width="26" height="26" alt="">FB Autoload</a><p>Демонстрационные интерфейсы и данные. Без внешних действий.</p><a href="#main">Наверх ↑</a></footer>
 <script>const loadDemoModule = () => {
 const DEMO_CAMPAIGNS = Object.freeze([
@@ -602,5 +765,154 @@ function connectSavings() {
 }
 connectFlow();
 connectSavings();
+
+// Live architecture illustration. Coordinates follow the actual integration cards.
+// This is an offline visualisation, not a feed of live operational data.
+function connectNeuralNetwork() {
+  const stage = document.getElementById("neural-stage");
+  const canvas = document.getElementById("neural-canvas");
+  const hub = document.getElementById("neural-hub");
+  const toggle = document.getElementById("network-toggle");
+  const nodes = [...stage.querySelectorAll("[data-network]")];
+  const info = {
+    meta: ["META / MARKETING API", "Создание и проверка рекламных объектов"],
+    profiles: ["ADSPOWER / ПРОФИЛИ", "Подготовка и синхронизация рабочего окружения"],
+    browser: ["DOLPHIN / ПРОФИЛИ", "Интеграция рабочих профилей и браузерных операций"],
+    tracker: ["KEITARO / АТРИБУЦИЯ", "Получение и сверка статистики из трекера"],
+    pwa: ["PWA PARTNERS / ДАННЫЕ", "Сопоставление событий приложений с результатами"],
+    telegram: ["TELEGRAM / СОБЫТИЯ", "Отчёты, статусы задач и уведомления об ошибках"],
+  };
+  if (!canvas || !hub || !toggle) return;
+  let ctx;
+  try { ctx = canvas.getContext("2d"); } catch { ctx = null; }
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = motion.matches, visible = true, active = 0, w = 0, h = 0, ratio = 1;
+  let frame = 0, last = 0, time = 0, paths = [], center = { x: 0, y: 0, r: 0 };
+  const n = 150, points = [], edges = [];
+  const colors = ["108,204,217","149,161,241","110,215,193","151,178,233","120,207,206","172,155,239"];
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i=0;i<n;i++) {
+    const y=1-2*(i+.5)/n, r=Math.sqrt(1-y*y), a=i*golden;
+    points.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r});
+  }
+  for (let i=0;i<n;i++) {
+    for(let j=i+1;j<n;j++){
+      const p=points[i],q=points[j],d=(p.x-q.x)**2+(p.y-q.y)**2+(p.z-q.z)**2;
+      if(d<.145) edges.push([i,j]);
+    }
+  }
+  const light=(rgb,a)=>`rgba(${rgb},${Math.max(0,Math.min(1,a))})`;
+  function geometry() {
+    if (!ctx) return;
+    const rect=stage.getBoundingClientRect(),hr=hub.getBoundingClientRect();
+    w=rect.width;h=rect.height;
+    if(!w||!h)return;
+    ratio=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+    center={x:hr.left+hr.width/2-rect.left,y:hr.top+hr.height/2-rect.top,r:hr.width*.54};
+    paths=nodes.map((node,i)=>{
+      const r=node.getBoundingClientRect(),left=i<3;
+      const x=left?r.right-rect.left:r.left-rect.left,y=r.top+r.height/2-rect.top;
+      const dx=center.x-x,dy=center.y-y, distance=Math.hypot(dx,dy)||1;
+      const end={x:center.x-dx/distance*center.r*.86,y:center.y-dy/distance*center.r*.86};
+      return {p0:{x,y},p1:{x:x+dx*.38,y:y+(i%3===1?0:dy*.05)},p2:{x:end.x-dx*.27,y:end.y},p3:end};
+    });
+    draw(time);
+  }
+  function bezier(p,t) {
+    const q=1-t,a=q*q*q,b=3*q*q*t,c=3*q*t*t,d=t*t*t;
+    return {x:a*p.p0.x+b*p.p1.x+c*p.p2.x+d*p.p3.x,y:a*p.p0.y+b*p.p1.y+c*p.p2.y+d*p.p3.y};
+  }
+  function draw(t) {
+    if (!ctx || !w || !h) return;
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+    // Faint circuit constellation behind the radial hub.
+    ctx.save();ctx.globalAlpha=.55;
+    for(let i=0;i<78;i++) {
+      let x=((i*137.423+43)%1000)/1000*w, y=((i*83.217+37)%1000)/1000*h;
+      if(Math.hypot(x-center.x,y-center.y)>center.r*2.7 && i%3!==0) continue;
+      const a=.06+.18*(.5+.5*Math.sin(t*.7+i*2.9));
+      ctx.fillStyle=light("140,184,211",a);
+      ctx.beginPath();ctx.arc(x,y,i%7===0?1.2:.68,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+    // Main signal paths and subtle secondary fibres.
+    for(let i=0;i<paths.length;i++){
+      const p=paths[i],rgb=colors[i],focus=i===active;
+      for(let f=-2;f<=2;f++){
+        ctx.beginPath();ctx.moveTo(p.p0.x,p.p0.y);
+        ctx.bezierCurveTo(p.p1.x,p.p1.y+f*10,p.p2.x,p.p2.y-f*16,p.p3.x,p.p3.y);
+        ctx.strokeStyle=light(rgb,f===0?(focus?.65:.28):(focus?.13:.075));
+        ctx.lineWidth=f===0?1.1:.7;ctx.stroke();
+      }
+      const speed=.087+i*.008,phase=((t*speed+i*.18)%1+1)%1;
+      const pulse=i>=3?1-phase:phase;
+      for(let j=0;j<20;j++){
+        const tt=pulse-(i>=3?-1:1)*j*.009;
+        if(tt<0||tt>1)continue;
+        const a=bezier(p,tt),strength=1-j/20;
+        ctx.fillStyle=light(rgb,strength*(focus?.94:.63));
+        ctx.beginPath();ctx.arc(a.x,a.y,(focus?3.5:2.4)*strength+.45,0,Math.PI*2);ctx.fill();
+      }
+      const current=bezier(p,pulse);
+      const gradient=ctx.createRadialGradient(current.x,current.y,0,current.x,current.y,focus?15:10);
+      gradient.addColorStop(0,light(rgb,focus?.7:.45));gradient.addColorStop(1,light(rgb,0));
+      ctx.fillStyle=gradient;ctx.fillRect(current.x-16,current.y-16,32,32);
+    }
+    const {x:cx,y:cy,r}=center, glow=ctx.createRadialGradient(cx,cy,r*.2,cx,cy,r*1.55);
+    glow.addColorStop(0,"rgba(7,15,24,0)");glow.addColorStop(.51,"rgba(62,157,167,.13)");glow.addColorStop(1,"rgba(36,74,130,0)");
+    ctx.fillStyle=glow;ctx.fillRect(cx-r*1.6,cy-r*1.6,r*3.2,r*3.2);
+    // Fibonacci sphere: rotating, breathing mesh plus a few travelling impulses.
+    const ay=t*.15,ax=.28+Math.sin(t*.23)*.1,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(ax),sb=Math.sin(ax);
+    const projected=points.map((p,i)=>{
+      const xx=p.x*ca+p.z*sa, zz=-p.x*sa+p.z*ca,yy=p.y*cb-zz*sb,z=p.y*sb+zz*cb;
+      const rr=r*(1+.035*Math.sin(t*1.35+i*.21)),scale=.94+z*.14;
+      return {x:cx+xx*rr*scale,y:cy+yy*rr*scale,z};
+    });
+    ctx.lineWidth=.75;
+    for(let i=0;i<edges.length;i++){
+      const [a,b]=edges[i],p=projected[a],q=projected[b],z=(p.z+q.z+2)/4;
+      const pulse=.5+.5*Math.sin(t*1.9+i*.12);
+      ctx.strokeStyle=light(i%5===0?"161,171,242":"113,213,215",.07+.19*z+.13*pulse);
+      ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+      if(i%31===0){const u=(t*.35+i*.13)%1,px=p.x+(q.x-p.x)*u,py=p.y+(q.y-p.y)*u;ctx.fillStyle=light("177,247,229",.3+.6*z);ctx.beginPath();ctx.arc(px,py,1.8,0,Math.PI*2);ctx.fill();}
+    }
+    for(let i=0;i<projected.length;i++){
+      const p=projected[i],depth=(p.z+1)/2,twinkle=.6+.4*Math.sin(t*1.7+i*.44);
+      ctx.fillStyle=light(i%6===0?"184,182,251":"144,238,224",.16+.63*depth*twinkle);
+      ctx.beginPath();ctx.arc(p.x,p.y,.9+depth*1.05,0,Math.PI*2);ctx.fill();
+    }
+    for(let i=1;i<=3;i++){
+      ctx.strokeStyle=light("135,216,218",.14-i*.025);ctx.lineWidth=.7;ctx.beginPath();
+      ctx.ellipse(cx,cy,r*(1.12+i*.1),r*(1.12+i*.1)*(.73+i*.065),-.32*i,0,Math.PI*2);ctx.stroke();
+    }
+    for(let i=0;i<3;i++){const a=t*(.35+i*.1)+i*2.1,rr=r*(1.19+i*.09),xx=cx+Math.cos(a)*rr,yy=cy+Math.sin(a)*rr*.84;ctx.fillStyle=light(colors[i],.8);ctx.beginPath();ctx.arc(xx,yy,2.1,0,Math.PI*2);ctx.fill();}
+  }
+  function animate(now){
+    if(paused||!visible||document.hidden){frame=0;return;}
+    if(!last||now-last>=32){time+=last?Math.min(now-last,100)/1000:0;last=now;draw(time);}
+    frame=requestAnimationFrame(animate);
+  }
+  function sync(){
+    if(frame){cancelAnimationFrame(frame);frame=0;}last=0;
+    toggle.textContent=paused?"Анимация ▶":"Пауза Ⅱ";
+    toggle.setAttribute("aria-pressed",String(paused));
+    if(ctx&&!paused&&visible&&!document.hidden)frame=requestAnimationFrame(animate);else draw(time);
+  }
+  nodes.forEach((node,i)=>node.addEventListener("click",()=>{
+    if(!info[node.dataset.network])return;
+    active=i;
+    nodes.forEach((other,j)=>{other.classList.toggle("active",i===j);other.setAttribute("aria-pressed",String(i===j));});
+    const [label,detail]=info[node.dataset.network];document.getElementById("network-name").textContent=label;document.getElementById("network-detail").textContent=detail;
+    draw(time);
+  }));
+  toggle.addEventListener("click",()=>{paused=!paused;stage.classList.toggle("network-paused",paused);sync();});
+  motion.addEventListener?.("change",()=>{paused=motion.matches;stage.classList.toggle("network-paused",paused);sync();});
+  document.addEventListener("visibilitychange",sync);
+  if("ResizeObserver" in window)new ResizeObserver(geometry).observe(stage);else addEventListener("resize",geometry);
+  if("IntersectionObserver" in window)new IntersectionObserver(items=>{visible=items[0].isIntersecting;sync();}).observe(stage);
+  stage.classList.toggle("network-paused",paused);geometry();sync();
+}
+connectNeuralNetwork();
 </script>
 </body></html>
