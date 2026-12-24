@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FB Autoload: рабочий проект автоматизации рекламных операций. Архитектура, восстановление после сбоев и разработка с AI.">
+  <meta name="theme-color" content="#080b16">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YrJ0C9hs/kvs0E8GeuhAVqTBUkAramJ789tVGy/Oxzc='; style-src 'sha256-WQPLNykjFfDb/sX8hQEHXKDcHjDDPfuiggXXx2Z9Fe0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>FB Autoload · Automation in motion</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMxNjIzMmMiLz48cGF0aCBkPSJNMTAgMjhWMTJoN3YxNk0yMyAyOFYxMmg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYWYzNmIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xNyAyMGgxMyIgc3Ryb2tlPSIjYmFmMzZiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K" type="image/svg+xml">
+  <style>:root{--paper:#f5f5f0;--ink:#16232c;--muted:#626c71;--line:#d8dedb;--mint:#baf36b;--deep:#101c26;--panel:#182731;--green:#2d6846;--amber:#86540c;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+.working{color:#baf36b;background:#263b32}
+.launch-stepper li.current.finished>span{color:var(--ink)}
+.demo-grid.launch-grid{grid-template-columns:.8fr 1.2fr;gap:54px;align-items:start}.launch-field select{font-family:inherit;font-size:14px}
+@media(max-width:1100px){.demo-grid.launch-grid{gap:35px;grid-template-columns:.75fr 1.25fr}}
+@media(max-width:800px){.demo-grid.launch-grid{grid-template-columns:1fr;gap:30px}}
+.launch-grid{grid-template-columns:.8fr 1.2fr;gap:54px;align-items:start}.launch-grid .demo-copy{padding-top:24px}.launch-grid .demo-copy h2{font-size:46px}.demo-story{list-style:none;padding:0;margin:25px 0;font-size:13px;color:#d7e2e8}.demo-story li{padding:10px 0;border-bottom:1px solid #2e404c}.demo-story span{font:10px var(--mono);color:var(--mint);margin-right:15px}.launch-panel{padding:27px;min-width:0}.launch-stepper{list-style:none;margin:25px 0 22px;padding:0;display:flex;gap:8px;justify-content:space-between}.launch-stepper li{font-size:10px;color:#8c9fae;display:flex;flex-direction:column;gap:7px;align-items:center;flex:1;min-width:0}.launch-stepper li>span{font:11px var(--mono);border:1px solid #50616e;width:25px;height:25px;border-radius:50%;display:grid;place-items:center}.launch-stepper li.current{color:#f0f6f8}.launch-stepper li.current>span{color:var(--ink);background:var(--mint);border-color:var(--mint)}.launch-stepper li.finished>span{color:var(--mint);border-color:#7fa95d}.launch-caption{font:9px var(--mono);color:#9cb0be;border-top:1px solid #35444e;padding-top:21px;margin-bottom:13px}.launch-stage{min-height:281px}.launch-stage[hidden],.launch-actions [hidden]{display:none}.launch-stage h3{font-size:23px;line-height:1.2;letter-spacing:-.5px;outline-offset:5px}.stage-help{font-size:12px;color:#b8c8d3;margin-top:11px;line-height:1.6}.launch-field{display:block;font-size:11px;color:#b9c9d3;margin-top:25px}.launch-field select{display:block;width:100%;margin-top:8px;background:#101e27;color:#f5f8fa;border:1px solid #657780;border-radius:5px;font:14px inherit;padding:14px 34px 14px 13px;min-height:49px}.launch-field select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.launch-preset{display:flex;gap:7px;flex-wrap:wrap;margin-top:19px}.launch-preset span{font-size:10px;border:1px solid #455a67;color:#bdcdd6;padding:4px 9px;border-radius:4px}.stage-note{font-size:11px;color:#9fb2c0;margin-top:18px;line-height:1.65}.selection-meta{display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);color:#a9bdca;margin:18px 0 8px}.selection-meta strong{font-weight:500;color:var(--mint)}.creative-option,.account-option{display:flex;align-items:center;gap:12px;border:1px solid #3b4e5b;border-radius:6px;padding:11px;margin-top:7px;cursor:pointer;min-width:0}.creative-option:hover,.account-option:not(.unavailable):hover{border-color:#96c86c;background:#1e333c}.creative-option:has(input:checked),.account-option:has(input:checked){background:#233b37;border-color:#85ac61}.launch-panel input[type=checkbox]{width:17px;height:17px;accent-color:var(--mint);flex-shrink:0;margin:0}.option-copy{min-width:0;display:block;flex:1}.option-name{display:block;font-size:12px;color:#eaf2f6;font-weight:550;overflow-wrap:anywhere}.option-detail{display:block;font-size:10px;color:#a6bcc9;margin-top:4px;line-height:1.6}.creative-poster{width:55px;height:43px;border:1px solid #719084;border-radius:4px;background:#33574b;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;flex-shrink:0}.creative-poster>span{font-size:12px;color:#d3f3b4}.creative-poster small{font:7px var(--mono);letter-spacing:1px;color:#d1e4d9}.creative-poster[data-tone="1"]{background:#3b485c;border-color:#7487a0}.creative-poster[data-tone="2"]{background:#554a3c;border-color:#a28a6c}.option-state{font-size:9px;color:var(--mint);white-space:nowrap}.account-option{min-height:65px}.account-option.unavailable{cursor:not-allowed;opacity:.58}.account-option.unavailable .option-state{color:#e6c292}.launch-plan{margin:20px 0}.launch-plan>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;border-bottom:1px solid #354955;padding:11px 0;font-size:11px}.launch-plan dt{color:#9fb5c4}.launch-plan dd{margin:0;color:#e3edf1;overflow-wrap:anywhere}.plan-total{padding:15px;background:#233c35;border:1px solid #496948;border-radius:5px;margin-top:17px;line-height:1.6}.plan-total strong{display:block;font-size:13px;color:var(--mint);font-weight:550}.plan-total span{display:block;font-size:10px;color:#bdcebf;margin-top:5px}.launch-actions{display:flex;justify-content:flex-end;gap:15px;align-items:center;margin-top:26px}.launch-actions .button{min-height:45px;gap:15px;font-size:12px}.launch-actions .button:disabled{cursor:default;transform:none;background:#49624d;color:#b2c6b6}.launch-back{background:none;border:0;color:#b8c9d5;font-size:12px;padding:10px 0;margin-right:auto}.launch-back:hover{color:white}.launch-status{min-height:32px;font-size:9px;color:#9eb3c3;line-height:1.6;margin-top:18px;border-top:1px solid #354955;padding-top:14px}.progress-meta{display:flex;justify-content:space-between;gap:15px;font-size:11px;color:#bdcdd6;margin-top:26px}.progress-meta strong{font:12px var(--mono);color:var(--mint)}#launch-progress{display:block;width:100%;height:7px;margin:13px 0 23px;appearance:none;border:0;border-radius:4px;overflow:hidden;background:#314651;accent-color:var(--mint)}#launch-progress::-webkit-progress-bar{background:#314651}#launch-progress::-webkit-progress-value{background:var(--mint);transition:width .2s}#launch-progress::-moz-progress-bar{background:var(--mint)}.launch-result-row{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #354955}.result-check{color:#8fa8b7;border:1px solid #586f7c;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:11px;flex-shrink:0}.result-state{font-size:9px;color:#b7cbd7;max-width:90px;text-align:right}.launch-panel[data-status="completed"] .result-check{color:var(--mint);border-color:#7f9f62}.launch-panel[data-status="completed"] .result-state{color:var(--mint)}
+@media(max-width:1100px){.launch-grid{gap:35px;grid-template-columns:.75fr 1.25fr}.launch-grid .demo-copy h2{font-size:40px}.launch-panel{padding:24px 20px}.launch-stepper{gap:3px}.launch-stepper li{font-size:9px}}
+@media(max-width:800px){.launch-grid{grid-template-columns:1fr;gap:30px}.launch-grid .demo-copy{padding-top:0}.launch-grid .demo-copy h2{font-size:42px}.launch-grid .demo-story{max-width:550px}.launch-panel{max-width:620px}.launch-stage{min-height:280px}.launch-stepper li{font-size:10px}}
+@media(max-width:400px){.launch-panel{padding:22px 15px}.launch-grid .demo-copy h2{font-size:36px}.launch-stepper li{font-size:8px}.launch-stage h3{font-size:21px}.creative-poster{width:40px}.creative-option,.account-option{gap:8px;padding:10px 8px}.option-name{font-size:11px}.option-detail{font-size:9px}.option-state{font-size:8px}.launch-plan>div{grid-template-columns:74px minmax(0,1fr);gap:8px}.plan-total strong{font-size:12px}.launch-result-row{gap:8px}.result-state{font-size:8px;max-width:64px}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:32px}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:disabled{cursor:wait}a:focus-visible,button:focus-visible{outline:3px solid #477bd8;outline-offset:5px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;font-weight:650}p+p{margin-top:18px}h2{font-size:44px;letter-spacing:-1.7px}.wrap{width:min(1240px,calc(100% - 96px));margin-inline:auto}.skip{position:fixed;top:-80px;left:16px;background:white;padding:12px;z-index:20}.skip:focus{top:12px}.header{height:100px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:700;letter-spacing:-.6px}.brand-detail{font:12px var(--mono);color:var(--muted);letter-spacing:0;margin-left:8px}.header nav{display:flex;gap:32px;font-size:14px}.header nav a:hover,.text-link:hover{color:var(--green)}.hero{display:grid;grid-template-columns:1fr 1.03fr;gap:55px;padding-top:76px;padding-bottom:80px;align-items:center}.eyebrow,.section-label,.node-label,.muted-label{font:11px/1.5 var(--mono);letter-spacing:1.2px;text-transform:uppercase}.eyebrow{display:flex;gap:9px;align-items:center;margin-bottom:24px}.live-dot{width:7px;height:7px;background:var(--green);display:inline-block;border-radius:50%;flex-shrink:0}h1{font-size:clamp(42px,4.9vw,69px);letter-spacing:-3.5px;line-height:1.02;margin-bottom:26px}h1>span{color:var(--green)}.intro{font-size:18px;line-height:1.65;max-width:475px;color:#526069}.hero-actions{display:flex;gap:26px;align-items:center;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;border:0;border-radius:6px;font-weight:600;font-size:14px;min-height:50px;padding:14px 20px;transition:background .15s,transform .15s}.primary{background:var(--mint);color:var(--ink)}.primary:hover{background:#cef991;transform:translateY(-1px)}.text-link{font-size:14px;border-bottom:1px solid #9ba5a6;padding-bottom:2px}.disclosure{font-size:11px;line-height:1.7;color:var(--muted);margin-top:22px}.product-visual{background:var(--deep);color:#f4f6f8;border-radius:12px;border:1px solid #34434a;box-shadow:0 22px 45px -28px #0b273a66;position:relative;margin-bottom:24px;transform:rotate(-1deg)}.console-title{height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2e3c46;padding:0 22px;font:11px var(--mono);color:#abb9c3}.console-title>span:first-child{display:flex;align-items:center;gap:10px}.console-mark{width:12px;height:12px;border:2px solid var(--mint);display:inline-block;border-radius:3px}.small-badge{font:9px var(--mono);letter-spacing:.9px;border:1px solid #46535c;padding:4px 6px;border-radius:4px;white-space:nowrap}.console-main{padding:28px 25px 22px}.console-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}.muted-label{font-size:9px;color:#9facb7}.console-heading h2{font-size:24px;letter-spacing:-.6px;margin-top:7px}.status{font-size:10px;border-radius:20px;padding:5px 9px;white-space:nowrap}.amber{color:#f8d69a;background:#433927}.console-config{display:flex;gap:8px;margin:22px 0 18px}.console-config span{border:1px solid #3a4851;border-radius:4px;color:#bdc8cf;padding:3px 9px;font-size:10px}.pipeline{list-style:none;padding:0;margin:0}.pipeline li{display:flex;align-items:center;gap:13px;min-height:73px;border-bottom:1px solid #293944}.step-mark{display:grid;place-items:center;width:25px;height:25px;border:1px solid #465862;border-radius:50%;font:11px var(--mono);flex-shrink:0}.pipeline li.done .step-mark{color:var(--mint);border-color:#7a9e50}.pipeline strong{font-size:13px;font-weight:550;display:block}.pipeline small{font-size:10px;color:#9babb7;display:block;margin-top:3px}.step-state{margin-left:auto;font:10px var(--mono);color:#9babb7}.attention{color:#f7d39a}.attention .step-mark{border-color:#ac8548}.pending{color:#9eacb6}.console-notice{display:flex;gap:14px;padding:17px 14px;background:#1d3039;border-left:2px solid var(--mint);margin-top:22px;font-size:11px;line-height:1.65;color:#c4d0d7}.console-notice>span{font-size:22px;color:var(--mint)}.console-notice strong{font-weight:550;color:#e2e9eb}.console-bottom{display:flex;gap:8px;align-items:center;padding:13px 22px;font:10px var(--mono);color:#a7b7c2;border-top:1px solid #2e3c46}.console-bottom .live-dot{background:var(--mint);width:5px;height:5px}.console-bottom>span:last-child{margin-left:auto}.visual-caption{position:absolute;bottom:-30px;display:flex;justify-content:space-between;width:100%;font:9px var(--mono);color:var(--muted);letter-spacing:.25px}.stack-band{border-block:1px solid var(--line)}.stack-band>.wrap{display:flex;justify-content:space-between;gap:18px;align-items:center;min-height:77px;font-size:16px;font-weight:550}.stack-label{font:10px var(--mono);letter-spacing:1px;color:var(--muted)}.overview,.architecture{padding-block:85px}.section-label{display:flex;justify-content:space-between;margin-bottom:48px;color:var(--muted);font-size:10px}.section-label>span:last-child{letter-spacing:.4px;text-transform:none}.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}.overview-grid>div>p:last-child{color:var(--muted);font-size:15px}.large-copy{font-size:21px;line-height:1.55;letter-spacing:-.4px}.capabilities{display:grid;grid-template-columns:repeat(3,1fr);margin-top:52px;border-top:1px solid var(--line)}.capabilities article{padding:30px 30px 0 0}.capabilities article+article{border-left:1px solid var(--line);padding-left:30px}.cap-number{font:11px var(--mono);color:var(--green)}.capabilities h3{font-size:24px;margin:14px 0}.capabilities p{font-size:14px;color:var(--muted);max-width:300px}.demo-section{padding-block:78px;background:var(--deep);color:#f5f8fa}.demo-section .section-label{color:#a4b2bc}.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}.demo-copy h2{font-size:52px;line-height:1.06;letter-spacing:-2px;margin-bottom:25px}.demo-copy h2 span{color:var(--mint)}.demo-copy>p{font-size:15px;color:#b5c1ca;max-width:415px}.boundary-note{font:11px/1.7 var(--mono);border-left:1px solid #6e884f;padding-left:15px;margin-top:30px;max-width:400px;color:#a4b3bf}.demo-panel{background:var(--panel);border:1px solid #35444e;border-radius:10px;padding:26px}.demo-panel-top{display:flex;align-items:center;justify-content:space-between;color:#bac6d0;font:11px var(--mono);letter-spacing:.7px}.scenario-tabs{margin-top:23px;display:flex;gap:4px;background:#101e27;padding:4px;border-radius:6px}.scenario-tabs button{flex:1;font-size:11px;padding:10px 3px;border:0;border-radius:4px;background:none;color:#aabbc8;white-space:nowrap}.scenario-tabs button.selected{background:#32444e;color:#fff}.scenario-tabs button:hover{background:#293b45;color:#fff}.demo-explanation{min-height:65px;font-size:12px;color:#b6c4ce;line-height:1.6;margin-top:20px}.recovery-rows{margin-bottom:23px}.recovery-rows>div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #33434e;font-size:12px}.recovery-rows strong{font-weight:500;color:#a7bac8}.recovery-rows .green-text{color:var(--mint)}.recovery-rows .amber-text{color:#edc587}.demo-panel>.button{width:100%;min-height:46px;font-size:13px}.demo-output{min-height:114px;padding-top:24px}.demo-output strong{font-size:14px;font-weight:550;display:block}.demo-output p{font-size:11px;color:#b4c2cd;line-height:1.65;margin-top:8px}.write-count{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #35444e;color:#a7b8c3;font-size:10px}.write-count strong{font:23px var(--mono);color:var(--mint)}.architecture-heading{display:flex;justify-content:space-between;gap:70px;align-items:center;margin-bottom:40px}.architecture-heading>p{font-size:15px;color:var(--muted);max-width:440px}.architecture-diagram{padding:36px 44px 22px;background:#eaeeea;border-radius:10px;border:1px solid var(--line)}.core-node{display:flex;align-items:center;justify-content:space-between;background:white;border:1px solid #bcc6bf;border-radius:7px;padding:28px;gap:30px}.node-label{font-size:9px;color:var(--green)}.core-node h3{font-size:26px;letter-spacing:-.8px;margin-top:8px}.core-functions{display:grid;grid-template-columns:1fr 1fr;gap:10px 27px;font-size:12px;color:#53635d}.core-functions span:before{content:"+";color:var(--green);padding-right:7px}.connector{height:75px;display:flex;justify-content:center;align-items:center;position:relative}.connector:before{position:absolute;content:"";width:1px;height:100%;background:#9aac9f;top:0;left:50%}.connector:after{position:absolute;content:"";width:52%;height:17px;border:1px solid #9aac9f;border-bottom:0;bottom:0;border-radius:7px 7px 0 0}.connector span{font:9px var(--mono);color:var(--muted);z-index:1;background:#eaeeea;padding:3px 9px}.runtime-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.runtime{border:1px solid #bcc6bf;background:var(--paper);border-radius:7px;padding:24px}.runtime-top{display:flex;align-items:center;gap:10px}.runtime-letter{border:1px solid #a7b7a9;width:28px;height:28px;display:grid;place-items:center;font:12px var(--mono);border-radius:4px;color:var(--green)}.runtime-top h3{font-size:18px;letter-spacing:-.5px}.runtime-top>span:last-child{font:9px var(--mono);margin-left:auto;color:var(--muted)}.adapters{display:flex;flex-wrap:wrap;gap:7px;margin-block:20px}.adapters span{font-size:11px;background:#e4eae3;padding:5px 9px;border-radius:3px;color:#3f5447}.isolation{border-top:1px dashed #c1cbc1;padding-top:17px;display:flex;justify-content:space-between;gap:10px;font:9px var(--mono);color:#63756a}.diagram-caption{text-align:center;font:10px/1.6 var(--mono);color:var(--muted);margin-top:25px}.decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:45px}.decisions article>span{font:9px var(--mono);color:var(--green);letter-spacing:.5px}.decisions h3{font-size:20px;line-height:1.25;letter-spacing:-.5px;margin:13px 0}.decisions p{font-size:13px;color:var(--muted)}.role-section{background:#e9ede6;padding-block:74px 0;border-top:1px solid var(--line)}.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px}.role-grid h2{font-size:40px;margin-bottom:25px}.role-grid .large-copy{font-size:18px;max-width:440px;color:#526158}.role-details>div{display:flex;gap:20px;padding-bottom:22px}.role-details>div>span{font:10px var(--mono);color:var(--green);padding-top:4px}.role-details p{font-size:13px;color:var(--muted)}.role-details strong{display:block;color:var(--ink);font-size:16px;margin-bottom:7px;font-weight:600}.closing{margin-top:58px;padding-block:45px 55px;border-top:1px solid #bdc9bf;display:flex;align-items:center;justify-content:space-between}.closing .eyebrow{font-size:10px;color:var(--green);margin-bottom:16px}.closing p{font-size:30px;line-height:1.3;letter-spacing:-.9px}.closing p strong{font-weight:600}.closing-link{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--mint);font-size:40px;line-height:1}.closing-link:hover{background:#cef991}footer{display:flex;align-items:center;justify-content:space-between;gap:25px;padding-block:30px}footer .brand{font-size:16px}footer p,footer>a:last-child{font-size:10px;color:var(--muted)}
+@media(min-width:1550px){.hero{gap:80px;padding-block:95px}.hero h1{font-size:72px}}
+@media(max-width:1100px){.wrap{width:calc(100% - 64px)}.hero{gap:30px}h1{font-size:54px}.hero-actions{gap:16px}.hero-actions .button{font-size:12px;gap:16px;padding-inline:14px}.text-link{font-size:12px}.console-heading{display:block}.console-heading .status{display:inline-block;margin-top:12px}.console-main{padding:23px 20px}.step-state{display:none}.demo-grid{gap:36px}.demo-copy h2{font-size:46px}.demo-panel{padding:23px 20px}.overview-grid{gap:40px}.architecture-heading{gap:40px}.architecture-diagram{padding-inline:25px}.core-functions{gap:10px 15px}.role-grid{gap:50px}.role-grid h2{font-size:34px}.isolation{font-size:8px}}
+@media(max-width:800px){.wrap{width:calc(100% - 40px)}.header{height:78px}.brand{font-size:17px}.brand-detail{display:none}.header nav{gap:19px;font-size:12px}.header nav a:last-child{display:none}.hero{grid-template-columns:1fr;padding-top:45px;padding-bottom:60px;gap:43px}.hero h1{font-size:clamp(47px,8.7vw,69px);letter-spacing:-2.5px}.intro{font-size:17px;max-width:550px}.hero-actions .button{font-size:14px;padding-inline:20px}.text-link{font-size:13px}.product-visual{transform:none;max-width:570px;width:100%;justify-self:center}.console-heading{display:flex}.console-heading .status{margin-top:0}.step-state{display:block}.console-main{padding:25px}.stack-band>.wrap{justify-content:flex-start;flex-wrap:wrap;gap:16px 25px;padding-block:20px;font-size:13px}.stack-label{width:100%}.overview,.architecture{padding-block:55px}.section-label{margin-bottom:30px;font-size:9px}.section-label>span:last-child{display:none}h2{font-size:36px;letter-spacing:-1.2px}.overview-grid{grid-template-columns:1fr;gap:24px}.large-copy{font-size:19px}.capabilities{margin-top:30px;gap:20px}.capabilities article{padding:23px 0 0}.capabilities article+article{padding-left:0;border-left:0}.capabilities h3{font-size:20px}.capabilities p{font-size:12px}.demo-section{padding-block:50px}.demo-grid{grid-template-columns:1fr;gap:35px}.demo-copy h2{font-size:44px}.demo-copy>p{max-width:550px}.boundary-note{max-width:100%}.demo-panel{max-width:570px;width:100%;justify-self:center;padding:25px}.demo-explanation{min-height:47px}.architecture-heading{display:block}.architecture-heading p{margin-top:20px;max-width:100%}.core-node{display:block;padding:22px}.core-functions{margin-top:22px;gap:10px;font-size:11px}.architecture-diagram{padding:20px 16px}.runtime-grid{gap:13px}.runtime{padding:16px 12px}.runtime-top h3{font-size:16px}.runtime-top>span:last-child{display:none}.isolation{flex-direction:column;gap:7px;font-size:10px}.adapters{min-height:62px;align-content:start;margin-block:16px}.decisions{gap:22px}.decisions h3{font-size:18px}.decisions p{font-size:12px}.role-section{padding-top:50px}.role-grid{grid-template-columns:1fr;gap:30px}.role-grid h2{font-size:35px}.role-details>div{gap:18px}.closing{margin-top:20px;padding-block:30px 40px}.closing p{font-size:24px}.closing-link{width:55px;height:55px;font-size:29px;flex-shrink:0;margin-left:10px}footer{flex-wrap:wrap;gap:15px;padding-block:24px}footer p{order:3;width:100%}footer>a:last-child{margin-left:auto}}
+@media(max-width:400px){.header nav{gap:14px}.hero h1{font-size:46px}.hero-actions{gap:14px}.hero-actions .button{font-size:12px;gap:12px;padding-inline:14px}.console-main{padding-inline:18px}.console-heading h2{font-size:21px}.console-heading .status{font-size:9px}.step-state{display:none}.console-title{padding-inline:16px}.console-title>span:first-child{font-size:9px}.visual-caption{font-size:8px}.capabilities,.decisions{grid-template-columns:1fr}.capabilities article{border-bottom:1px solid var(--line);padding-bottom:20px}.capabilities p{max-width:100%;font-size:14px}.capabilities h3{margin-block:10px}.decisions p{font-size:14px}.demo-panel{padding:20px 15px}.scenario-tabs button{font-size:10px}.demo-panel-top{font-size:10px}.small-badge{font-size:8px}.closing p{font-size:21px}.core-functions{font-size:10px}}
+.project-scale{padding-block:48px 40px;border-bottom:1px solid var(--line)}.scale-heading{display:flex;justify-content:space-between;align-items:baseline;gap:24px}.scale-heading h2{font-size:26px;letter-spacing:-.8px}.scale-heading>p{font-size:13px;color:var(--muted)}.scale-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0 24px;gap:25px}.scale-metrics>div{display:flex;flex-direction:column;min-width:0;border-top:2px solid var(--green);padding-top:16px}.scale-metrics dt{font-size:12px;font-weight:600;line-height:1.5}.scale-metrics .scale-value{order:-1;margin:0 0 10px;font-size:clamp(35px,3.5vw,48px);font-weight:650;letter-spacing:-1.5px;line-height:1.1;color:var(--green);white-space:nowrap}.scale-metrics .scale-detail{font-size:12px;line-height:1.6;color:var(--muted);margin:7px 0 0}.scale-formats{font-size:12px;padding-block:16px;border-top:1px solid var(--line)}.scale-formats strong{font-weight:550}.scale-method{font-size:10px;line-height:1.7;color:var(--muted);max-width:920px;margin-top:0}
+@media(max-width:800px){.project-scale{padding-block:34px}.scale-heading{display:block}.scale-heading h2{font-size:25px}.scale-heading>p{margin-top:12px}.scale-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 20px}.scale-metrics .scale-value{font-size:clamp(30px,10vw,39px)}.scale-formats strong{display:block;margin-top:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{body{background:white;color:#16232c}.header nav,.hero-actions,.closing-link,.scenario-tabs,#run-demo{display:none}.wrap{width:100%}.hero{padding-block:25px}.product-visual{transform:none;box-shadow:none}.demo-section{-webkit-print-color-adjust:exact;print-color-adjust:exact}.overview,.architecture,.role-section{padding-block:30px}.section-label{margin-bottom:20px}.architecture-diagram,.demo-panel,.product-visual{break-inside:avoid}a[href]:after{content:none}}
+
+/* Motion-first portfolio, December 2026. All visuals are local CSS/SVG. */
+.showcase-v2{--ink:#f2f1ff;--muted:#9ba4bb;--paper:#121826;--line:#263047;--green:#73e8d0;--mint:#9aeedb;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;background:#080b16;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.55;overflow-x:hidden}
+.showcase-v2 .wrap{width:min(1376px,calc(100% - 88px));max-width:none;margin-inline:auto}
+.showcase-v2 .header{height:82px;border-bottom:1px solid #22293b;gap:22px}
+.showcase-v2 .brand{color:#f3f5ff;font-size:19px;gap:11px;letter-spacing:-.6px}
+.showcase-v2 .brand img{border-radius:8px;filter:hue-rotate(26deg)}
+.showcase-v2 .brand i{font:10px var(--mono);font-style:normal;color:#6b7896;border:1px solid #31394d;padding:3px 6px;border-radius:4px}
+.showcase-v2 .header nav{display:flex;gap:28px;margin-left:auto;font-size:13px;color:#b9c1d6}
+.showcase-v2 .header nav a:hover,.showcase-v2 .text-link:hover{color:#a7f9e5}
+.header-chip{font:10px var(--mono);letter-spacing:1.1px;color:#8f9db9;border:1px solid #2e374c;border-radius:40px;padding:8px 13px;white-space:nowrap;display:flex;align-items:center;gap:7px}.header-chip i,.led{display:inline-block;width:7px;height:7px;border-radius:50%;background:#65ebc5;box-shadow:0 0 12px #65ebc5}
+.hero-v2{position:relative;display:grid;grid-template-columns: minmax(0,.84fr) minmax(0,1.35fr);gap:52px;align-items:center;padding:75px 0 82px;isolation:isolate;min-height:650px}
+.hero-v2:before{content:"";position:absolute;inset:-1px -6% 0;z-index:-1;background:radial-gradient(ellipse at 74% 44%,#3a266046,transparent 58%),radial-gradient(ellipse at 15% 58%,#0b5b5533,transparent 45%);pointer-events:none}
+.hero-intro .eyebrow{font:10px/1.6 var(--mono);letter-spacing:.9px;color:#a6a6c5;display:flex;align-items:center;gap:12px;margin:0 0 24px}
+.hero-intro h1{font-size:clamp(46px,4.7vw,78px);font-weight:610;line-height:1.05;letter-spacing:-.055em;color:#f5f4ff;margin:0;white-space:normal}
+.hero-intro h1 em{font-style:normal;display:inline-block;color:#b8a2ff;background:linear-gradient(93deg,#b99eff 0%,#8bcfdd 75%,#8bf7c9 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-intro>p{font-size:18px;line-height:1.65;color:#aab3cb;max-width:435px;margin:27px 0 30px}
+.v2-button{display:inline-flex;align-items:center;gap:30px;background:linear-gradient(100deg,#b9a2ff,#87e0ca);color:#141522;border-radius:10px;padding:15px 20px;font-size:14px;font-weight:650;box-shadow:0 12px 35px #8f7cf02c;transition:transform .25s ease,box-shadow .25s ease;text-decoration:none}
+.v2-button:hover{transform:translateY(-3px);box-shadow:0 16px 38px #8f7cf05c}
+.hero-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:50px;border-top:1px solid #31354a;padding-top:23px}
+.hero-proof>span{font-size:30px;line-height:1.05;letter-spacing:-1.5px;font-weight:600;color:#f0edff;font-variant-numeric:tabular-nums}.hero-proof .unit{color:#a3f2d8;font-size:20px}.hero-proof small{display:block;color:#a3aac0;font-size:10px;font-weight:400;letter-spacing:0;line-height:1.6;margin-top:10px}
+.flowboard{position:relative;background:linear-gradient(146deg,#181d31,#0d1323 53%,#121b27);border:1px solid #394361;border-radius:22px;box-shadow:0 35px 100px #0007,0 0 70px #8464ed18,inset 0 1px #ffffff12;overflow:hidden;min-width:0}
+.flowboard:before{position:absolute;content:"";inset:0;pointer-events:none;border-radius:22px;background:linear-gradient(150deg,#ffffff06,transparent 45%)}
+.board-top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #27324a;font:10px/1.2 var(--mono);letter-spacing:1.1px;color:#a8b7d4}
+.board-top>span:first-child{display:flex;align-items:center;gap:9px}
+.demo-indicator{font:9px var(--mono);letter-spacing:1px;color:#ada0ec;border:1px solid #65518a;border-radius:5px;padding:6px 8px;white-space:nowrap;background:#8e6bf219}
+.flow-canvas{position:relative;min-height:330px;height:clamp(300px,27vw,390px);overflow:hidden;background:radial-gradient(ellipse at 45% 45%,#9667fc25,transparent 57%);isolation:isolate}
+.canvas-floor{position:absolute;inset:0;background-image:linear-gradient(#8b99c014 1px,transparent 1px),linear-gradient(90deg,#8b99c014 1px,transparent 1px);background-size:27px 27px;mask-image:radial-gradient(ellipse,#000 20%,transparent 85%);z-index:-1}
+.flow-paths{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.flow-paths path{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round}.wire-base{stroke:#65728c55}.wire-in,.wire-out{stroke:url(#wire);stroke-dasharray:3 10;animation:signal 1.8s linear infinite;opacity:.13;transition:opacity .5s}.wire-recover{stroke:#ffc178;stroke-dasharray:6 6;opacity:0;animation:signal 2s linear infinite}.packet{fill:#bda2ff;filter:drop-shadow(0 0 5px #bda2ff);opacity:0;transition:opacity .45s}.packet-c,.packet-d{fill:#77ffd3;filter:drop-shadow(0 0 5px #77ffd3)}
+@keyframes signal{to{stroke-dashoffset:-52}}
+.flow-node{z-index:2;position:absolute;display:flex;flex-direction:column;justify-content:center;min-height:62px;width:25%;padding:11px 8px 10px 12px;border:1px solid #414a66;border-radius:9px;background:linear-gradient(135deg,#242d42,#141b2a);color:#dfe3f7;box-shadow:0 6px 25px #0004;transition:border-color .4s,box-shadow .45s,transform .45s,background .45s;line-height:1.2}
+.flow-node b{font-size:clamp(11px,1.08vw,15px);font-weight:600;white-space:nowrap}.flow-node small{color:#99a8c1;font-size:9px;margin-top:5px;line-height:1.5;white-space:nowrap}
+.node-icon{font:10px var(--mono);letter-spacing:.3px;color:#b49fff;margin-bottom:5px}.out-node .node-icon{color:#75e5c7}
+.input-a{left:3%;top:11%}.input-b{left:3%;top:43%}.input-c{left:3%;top:72%}.output-a{right:3%;top:8%}.output-b{right:3%;top:39%}.output-c{right:3%;top:70%}
+.engine-node{position:absolute;left:45.1%;top:45.5%;transform:translate(-50%,-50%);width:29%;aspect-ratio:1;display:grid;place-items:center;z-index:3;isolation:isolate}
+.engine-core{width:72%;aspect-ratio:1;border:1px solid #b9a1ff9c;background:radial-gradient(circle at 50% 20%,#8262cf5c,#181d35 62%);border-radius:20%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 45px #9a6fff38,inset 0 0 25px #9865fd33;position:relative;z-index:2;text-align:center;transition:box-shadow .4s,border .4s}
+.engine-star{display:block;font-size:clamp(25px,3vw,46px);line-height:1; color:#c2b1ff;text-shadow:0 0 18px #986aff;animation:spin 15s linear infinite}
+.engine-core b{font:700 clamp(10px,1.5vw,19px) var(--mono);letter-spacing:.11em;margin-top:6px;color:#e3ddff}.engine-core small{font:clamp(6px,.65vw,9px) var(--mono);color:#b6afcf;margin-top:6px;white-space:nowrap}
+.orbit{position:absolute;inset:0;border:1px solid #a68dff4e;border-radius:50%;animation:spin 13s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;top:50%;width:7px;height:7px;border-radius:50%;background:#bda3ff;box-shadow:0 0 10px #bda3ff}.orbit:before{left:-3px}.orbit:after{right:-3px;background:#67e7cb;box-shadow:0 0 10px #67e7cb}
+.orbit-two{inset:-8%;border-color:#6de7d32c;border-style:dashed;animation-direction:reverse;animation-duration:20s}.orbit-two:before{background:#70efd7}.orbit-two:after{background:#a995ff}.engine-caption{position:absolute;bottom:-31px;display:flex;align-items:center;gap:5px;white-space:nowrap;font:8px var(--mono);color:#887daf}
+@keyframes spin{to{transform:rotate(360deg)}}
+.recovery-tag{position:absolute;bottom:2.5%;left:50%;transform:translate(-50%,8px);opacity:0;color:#ffcc90;border:1px solid #916137;border-radius:5px;padding:6px 9px;background:#34291f;white-space:nowrap;font:8px var(--mono);transition:opacity .35s,transform .35s}
+.flowboard[data-phase="0"] .input-a,.flowboard[data-phase="1"] .input-b,.flowboard[data-phase="1"] .input-c,.flowboard[data-phase="2"] .output-a,.flowboard[data-phase="4"] .output-b,.flowboard[data-phase="5"] .output-c{border-color:#82f1d0;box-shadow:0 0 25px #70f8d333;transform:translateY(-3px);background:linear-gradient(130deg,#283d44,#162c32)}
+.flowboard:is([data-phase="0"],[data-phase="1"],[data-phase="2"]) .wire-in,.flowboard:is([data-phase="2"],[data-phase="4"],[data-phase="5"]) .wire-out{opacity:1}.flowboard:is([data-phase="0"],[data-phase="1"],[data-phase="2"]) :is(.packet-a,.packet-b),.flowboard:is([data-phase="2"],[data-phase="4"],[data-phase="5"]) :is(.packet-c,.packet-d){opacity:1}
+.flowboard[data-phase="2"] .engine-core{border-color:#8debd9;box-shadow:0 0 45px #81ffe264,inset 0 0 32px #81ffe228}
+.flowboard[data-phase="3"] .output-a{border-color:#ffae64;box-shadow:0 0 30px #fc914238;background:#352824}.flowboard[data-phase="3"] .engine-core{border-color:#ffc17c;box-shadow:0 0 40px #ffae6440}.flowboard[data-phase="3"] .wire-recover,.flowboard[data-phase="4"] .wire-recover{opacity:1}.flowboard:is([data-phase="3"],[data-phase="4"]) .recovery-tag{opacity:1;transform:translate(-50%,0)}
+.flowboard[data-phase="5"] .flow-node{border-color:#56c5aa70}.flowboard[data-phase="5"] .engine-core{border-color:#70ecd2}
+.flowboard[data-playing="false"] :is(.wire-in,.wire-out,.wire-recover,.orbit,.engine-star){animation-play-state:paused}.flowboard[data-playing="false"] .packet{display:none}
+.b-status{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;gap:15px;background:#080c16a8;border-top:1px solid #28334b;border-bottom:1px solid #28334b;min-height:105px}
+.b-status>div{display:grid;gap:3px;min-width:0}.phase-kicker{font:10px var(--mono);color:#b3a5ed;letter-spacing:.6px}.b-status strong{font-size:17px;font-weight:560;letter-spacing:-.3px}.b-status small{font-size:11px;color:#9daac1}.phase-badge{align-self:center;white-space:nowrap;font:9px var(--mono);color:#80edd6;padding:8px 9px;background:#5ceac61a;border:1px solid #4bbd9e55;border-radius:6px}.flowboard[data-phase="3"] .phase-badge{color:#ffd096;background:#fcba7620;border-color:#ffc17c55}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:14px 18px 7px}.phase-btn{background:transparent;color:#8996af;font:10px var(--mono);padding:10px 4px;line-height:1.3;border-radius:7px;border:1px solid #303a50;cursor:pointer;min-width:0;transition:background .3s,border .3s,color .3s}.phase-btn span{display:block;font-size:9px;margin-bottom:6px;color:#7a85a0}.phase-btn.current{border-color:#a893f1;background:#8e72e22c;color:#f0e9ff}.phase-btn.finished{color:#86e2d0;border-color:#4bcbbf48}.phase-btn:hover{color:white;border-color:#b3a4fc}
+.board-footer{display:flex;align-items:center;gap:12px;padding:9px 22px 18px;color:#8996af;font:9px var(--mono)}.board-footer button{font:10px var(--mono);color:#bdc5d9;border:0;background:transparent;padding:4px 0;cursor:pointer;white-space:nowrap}.board-footer button:hover{color:#95f5d8}.board-footer progress{flex:1;min-width:30px;height:3px;border:0}.board-footer #flow-count{white-space:nowrap}
+.showcase-v2 progress{appearance:none;-webkit-appearance:none;background:#232c40;border-radius:20px;overflow:hidden}.showcase-v2 progress::-webkit-progress-bar{background:#232c40;border-radius:20px}.showcase-v2 progress::-webkit-progress-value{background:linear-gradient(90deg,#ba9fff,#80e9c9);border-radius:20px;transition:width .5s ease}.showcase-v2 progress::-moz-progress-bar{background:linear-gradient(90deg,#ba9fff,#80e9c9);border-radius:20px}
+.showcase-v2 .section-label{color:#999dc0;border-bottom:1px solid #2b3246;padding:0 0 17px;font:10px var(--mono);letter-spacing:1px;margin-bottom:30px;display:flex;justify-content:space-between}
+.showcase-v2 h2{color:#f4f3ff;font-weight:560;letter-spacing:-.05em;line-height:1.14;font-size:clamp(32px,3.8vw,54px)}
+.benefit{padding:42px 0 78px}.savings-grid{display:grid;grid-template-columns:1.13fr .87fr;gap:24px}.saving-result,.savings-controls{padding:34px 38px;border:1px solid #333c56;border-radius:18px;background:linear-gradient(145deg,#191f32,#101725);box-shadow:inset 0 1px #fff0}.saving-result{background:radial-gradient(ellipse at 15% 55%,#0d654133,transparent 75%),linear-gradient(145deg,#192333,#101725)}
+.saving-result .eyebrow{font:10px var(--mono);letter-spacing:1.1px;color:#7be4c8;margin:0 0 15px}.saving-result h2{font-size:35px;margin:0;letter-spacing:-1.4px}.hours-value{display:flex;align-items:baseline;gap:17px;margin:18px 0 5px;color:#98f1d2}.hours-value>span{font-size:clamp(70px,8vw,118px);line-height:1.05;letter-spacing:-.08em;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 0 50px #63edc12d}.hours-value small{font-size:18px;color:#92cdbd;line-height:1.6}.saving-result>p{margin:0 0 27px;color:#b8c5d6;font-size:13px}.saving-result>p strong{color:#d6fff1;font-weight:550}.comparison{display:grid;gap:9px}.comparison>div{display:flex;justify-content:space-between;font-size:12px;color:#aab8cf}.comparison strong{color:#ebeaff;font:12px var(--mono)}.comparison progress{width:100%;height:8px;border:0;margin-bottom:10px}.comparison #manual-bar::-webkit-progress-value{background:linear-gradient(90deg,#a597d8,#7265a0)}.comparison #auto-bar::-webkit-progress-value{background:linear-gradient(90deg,#4de3c0,#89efce)}
+.savings-controls{display:flex;flex-direction:column;justify-content:center;gap:14px}.control-head{display:flex;align-items:center;justify-content:space-between;font:10px var(--mono);letter-spacing:1.2px;color:#b9b8d2;margin-bottom:9px}.savings-controls label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:#d7d9ed}.savings-controls output{color:#c6b7ff;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}.savings-controls input{width:100%;accent-color:#b9a4ff;cursor:pointer;height:10px;margin-bottom:15px}.calc-note{font-size:11px;line-height:1.65;color:#a2acc4;border-top:1px solid #364054;padding-top:17px}
+.showcase-v2 .demo-section{background:#0d1220;border-block:1px solid #26304a;padding-block:62px}.showcase-v2 .demo-grid{grid-template-columns:.75fr 1.25fr;align-items:center;gap:48px}.showcase-v2 .demo-copy h2{font-size:clamp(36px,4vw,60px)}.showcase-v2 .demo-copy h2 span{color:#b7a3ff}.showcase-v2 .demo-copy>p{color:#a4b3ce;max-width:365px}.showcase-v2 .demo-story li{color:#b4c1d7}.showcase-v2 .demo-story li span{color:#b8a4fa}.showcase-v2 .boundary-note{font-size:11px;color:#8c9bbb;border:1px solid #34415d;background:#131d2b;padding:15px;border-radius:8px;line-height:1.6}.showcase-v2 .demo-panel{width:100%;max-width:none;background:#171e30;border:1px solid #394461;border-radius:15px;box-shadow:0 18px 45px #0003}.showcase-v2 .button.primary{background:#b7a3f3;color:#121328;border-radius:8px}.showcase-v2 .button.primary:hover{background:#cbbaff}.showcase-v2 .button.primary:disabled{opacity:.42}.showcase-v2 .stage-help,.showcase-v2 .stage-note{color:#a0aec8}
+.showcase-v2 .architecture{padding:69px 0 58px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}.feature-grid article{min-height:215px;overflow:hidden;border:1px solid #2c364d;border-radius:15px;padding:24px;background:linear-gradient(135deg,#171e31,#0e1626)}.feature-icon{color:#beaaff;font-size:26px;margin-bottom:15px;line-height:1}.feature-grid h3{font-size:21px;color:#e7e5fb;letter-spacing:-.7px;font-weight:550}.feature-grid p{font-size:12px;color:#9faec7;margin:6px 0 22px}.mini-queue,.mini-bars,.mini-check{display:flex;align-items:center;gap:8px;height:37px}.mini-queue i{height:21px;flex:1;border-radius:4px;background:#987ce955;border:1px solid #b0a2f9;animation:queues 2.5s ease-in-out infinite}.mini-queue i:nth-child(2){animation-delay:.15s}.mini-queue i:nth-child(3){animation-delay:.3s}.mini-queue i:nth-child(4){animation-delay:.45s}.mini-queue i:nth-child(5){animation-delay:.6s}@keyframes queues{0%,100%{background:#88edc427;border-color:#62dcbf64}50%{background:#af94f294;border-color:#c3b0ff}}
+.mini-check span{font:9px var(--mono);color:#bfaef8;border:1px solid #635687;padding:7px;border-radius:5px}.mini-check b{color:#91f0d7;font:20px var(--mono)}.mini-bars{align-items:flex-end}.mini-bars i{height:30%;flex:1;background:linear-gradient(#a7f1cf,#4d91a8);border-radius:3px 3px 0 0;animation:bars 3s ease-in-out infinite alternate}.mini-bars i:nth-child(2){height:70%;animation-delay:.5s}.mini-bars i:nth-child(3){height:44%;animation-delay:1s}.mini-bars i:nth-child(4){height:85%;animation-delay:.25s}.mini-bars i:nth-child(5){height:95%;animation-delay:1.5s}@keyframes bars{from{transform:scaleY(.5);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+.tech-stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.tech-stack span{font:11px var(--mono);padding:7px 12px;border:1px solid #344055;border-radius:6px;color:#b6c4df;background:#111a2b}
+.showcase-v2 .project-scale{border-top:1px solid #26304a;border-bottom:0;padding:40px 0 56px}.showcase-v2 .project-scale>p{color:#8e9cb6;font-size:12px;margin-top:12px}.showcase-v2 .scale-metrics{gap:20px;margin-top:26px}.showcase-v2 .scale-metrics>div{border:1px solid #333c55;background:#131b2b;border-radius:12px;padding:22px;justify-content:flex-start}.showcase-v2 .scale-metrics .scale-value{color:#abf0dc;font-size:clamp(25px,3.2vw,43px);white-space:normal;letter-spacing:-.04em}.showcase-v2 .scale-metrics .scale-detail{color:#93a1bd;font-size:11px;overflow-wrap:anywhere}.showcase-v2 .scale-method{font-size:10px;line-height:1.7;color:#7888a5}
+.showcase-v2 .role-section{background:linear-gradient(120deg,#1d1b32,#0e2728);border-top:1px solid #353d51;padding:54px 0}.role-v2{display:grid;grid-template-columns:1.1fr 1fr;gap:45px;align-items:center}.role-v2 .eyebrow{color:#baacf0;font:10px var(--mono);letter-spacing:1px}.role-v2 h2{font-size:clamp(26px,3.3vw,42px);margin:18px 0 15px}.role-v2 p{font-size:13px;color:#b6bbd1}.role-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.role-cards span{background:#0c1323a3;border:1px solid #43516c;border-radius:9px;padding:14px;font:10px var(--mono);color:#a29ad0}.role-cards b{display:block;color:#d6dfef;font:550 12px/1.5 system-ui;margin-top:5px}
+.showcase-v2 footer{color:#9ba4bb}.showcase-v2 footer p,.showcase-v2 footer>a:last-child{color:#8794ad}
+.showcase-v2 :focus-visible{outline:2px solid #bdabff;outline-offset:3px}
+@media(min-width:1450px){.hero-v2{padding-top:100px;padding-bottom:100px}.flow-canvas{height:400px}.flow-node{min-height:77px}}
+@media(max-width:1050px){.showcase-v2 .wrap{width:calc(100% - 48px)}.hero-v2{gap:30px;padding:55px 0}.hero-intro h1{font-size:clamp(42px,5vw,62px)}.hero-proof{gap:12px}.hero-proof>span{font-size:26px}.header-chip{display:none}.saving-result,.savings-controls{padding:26px}.b-status{min-height:115px}.phase-btn{font-size:9px}.showcase-v2 .demo-grid{gap:24px}}
+@media(max-width:800px){.showcase-v2 .wrap{width:calc(100% - 36px)}.showcase-v2 .header{height:66px}.showcase-v2 .header nav{gap:14px;font-size:11px}.showcase-v2 .brand{font-size:16px}.showcase-v2 .brand i{display:none}.showcase-v2 .header nav a:last-child{display:block}.hero-v2{grid-template-columns:1fr;min-height:0;padding:45px 0 38px;gap:25px}.hero-intro h1{font-size:clamp(42px,8.5vw,66px)}.hero-intro>p{margin:20px 0;font-size:16px}.hero-proof{margin-top:24px;max-width:440px;padding-top:15px}.flowboard{width:100%;max-width:640px;margin:auto}.flow-canvas{height:330px}.flow-node b{font-size:13px}.engine-star{font-size:36px}.engine-core b{font-size:16px}.engine-core small{font-size:8px}.hero-intro .eyebrow{font-size:9px}.benefit{padding:25px 0 48px}.savings-grid{grid-template-columns:1fr}.saving-result h2{font-size:30px}.hours-value>span{font-size:88px}.showcase-v2 .demo-grid{grid-template-columns:1fr}.showcase-v2 .demo-panel{max-width:640px;justify-self:center}.showcase-v2 .architecture{padding:45px 0}.feature-grid{gap:9px}.feature-grid article{padding:15px}.feature-grid h3{font-size:16px}.mini-check{gap:3px}.mini-check span{font-size:7px;padding:4px}.showcase-v2 .project-scale{padding:30px 0}.showcase-v2 .scale-metrics{grid-template-columns:1fr 1fr;gap:10px}.showcase-v2 .scale-metrics>div{padding:15px}.role-v2{grid-template-columns:1fr;gap:18px}.role-cards span{padding:10px}.showcase-v2 .role-section{padding:36px 0}}
+@media(max-width:430px){.showcase-v2 .wrap{width:calc(100% - 26px)}.showcase-v2 .header nav{gap:10px}.showcase-v2 .header nav a:first-child{display:none}.hero-intro h1{font-size:42px}.hero-v2{padding-top:32px}.hero-proof>span{font-size:24px}.flow-canvas{height:260px;min-height:260px}.flow-node{width:28%;padding:8px 4px 8px 7px;min-height:52px}.flow-node b{font-size:11px}.flow-node small{font-size:7px}.engine-node{left:45.5%;width:26%}.engine-star{font-size:23px}.engine-core b{font-size:9px}.engine-core small{font-size:5px}.engine-caption{bottom:-23px;font-size:6px}.input-a,.input-b,.input-c{left:2%}.output-a,.output-b,.output-c{right:2%}.node-icon{font-size:8px}.recovery-tag{font-size:6px}.board-top{padding:13px}.b-status{padding:14px;min-height:110px;gap:5px}.b-status strong{font-size:14px}.b-status small{font-size:10px}.phase-badge{font-size:7px;padding:5px}.timeline{padding:10px 8px 7px;gap:3px}.phase-btn{font-size:8px;padding:7px 1px}.phase-btn span{font-size:8px}.board-footer{padding:6px 12px 13px;gap:8px}.saving-result,.savings-controls{padding:20px}.hours-value small{font-size:14px}.feature-grid{grid-template-columns:1fr}.feature-grid article{min-height:155px}.feature-grid p{margin-bottom:10px}.showcase-v2 .section-label{font-size:8px;gap:10px}.showcase-v2 .section-label>span:last-child{display:block}}
+@media(prefers-reduced-motion:reduce){.showcase-v2 *, .showcase-v2 *:before,.showcase-v2 *:after{animation:none!important;transition:none!important}.packet{display:none!important}.showcase-v2 .v2-button:hover{transform:none}}
+
+@media(max-width:800px){.hero-v2{overflow:clip}.hero-v2:before{inset:0}.hero-intro h1 em{max-width:100%}}
+</style>
+</head>
+<body class="showcase-v2">
+<a class="skip" href="#main">К содержанию</a>
+<header class="header wrap"><a class="brand" href="#" aria-label="FB Autoload — начало"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMxNjIzMmMiLz48cGF0aCBkPSJNMTAgMjhWMTJoN3YxNk0yMyAyOFYxMmg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYWYzNmIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xNyAyMGgxMyIgc3Ryb2tlPSIjYmFmMzZiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K" width="32" height="32" alt=""><span>FB Autoload</span><i>v.2026</i></a><nav aria-label="Разделы"><a href="#flow">Как работает</a><a href="#savings">Экономия</a><a href="#demo">Попробовать</a></nav><span class="header-chip"><i></i> CASE STUDY</span></header>
+<main id="main">
+<section class="hero-v2 wrap" id="flow" aria-labelledby="hero-title">
+  <div class="hero-intro"><div class="eyebrow"><span class="led"></span> AUTONOMOUS WORKFLOW · ИНЖЕНЕРНЫЙ КЕЙС</div>
+  <h1 id="hero-title">От задачи<br><em>к результату.</em></h1>
+  <p>Автоматизация рекламных операций. Один план, несколько интеграций и контроль результата даже при сбоях.</p>
+  <a class="v2-button" href="#savings">Посчитать экономию <span>↘</span></a>
+  <div class="hero-proof"><span>102k<span class="unit">+</span><small>строк исходников</small></span><span>355<small>файлов</small></span><span>6<small>интеграций*</small></span></div></div>
+  <div class="flowboard" id="flowboard" data-phase="0" data-playing="true" aria-label="Анимированная схема автоматизации">
+    <div class="board-top"><span><i class="led"></i> WORKFLOW CONTROL</span><span class="demo-indicator">СИМУЛЯЦИЯ</span></div>
+    <div class="flow-canvas">
+      <div class="canvas-floor"></div>
+      <svg class="flow-paths" viewBox="0 0 640 330" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="wire"><stop stop-color="#b497ff"/><stop offset="1" stop-color="#51e9ce"/></linearGradient></defs>
+        <path class="wire-base" d="M92 75 C150 75 162 150 235 150 M92 180 C155 180 167 150 235 150 M92 275 C160 275 175 150 235 150 M329 150 C395 150 397 65 487 65 M329 150 C402 150 406 150 487 150 M329 150 C405 150 409 250 487 250"/>
+        <path class="wire-in" d="M92 75 C150 75 162 150 235 150 M92 180 C155 180 167 150 235 150 M92 275 C160 275 175 150 235 150"/>
+        <path class="wire-out" d="M329 150 C395 150 397 65 487 65 M329 150 C402 150 406 150 487 150 M329 150 C405 150 409 250 487 250"/>
+        <path class="wire-recover" d="M530 249 C539 315 328 310 300 216"/>
+        <circle class="packet packet-a" r="5"><animateMotion dur="2.1s" repeatCount="indefinite" path="M92 75 C150 75 162 150 235 150"/></circle>
+        <circle class="packet packet-b" r="4"><animateMotion dur="2.5s" repeatCount="indefinite" path="M92 275 C160 275 175 150 235 150"/></circle>
+        <circle class="packet packet-c" r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="M329 150 C395 150 397 65 487 65"/></circle>
+        <circle class="packet packet-d" r="4"><animateMotion dur="2.2s" repeatCount="indefinite" path="M329 150 C405 150 409 250 487 250"/></circle>
+      </svg>
+      <div class="flow-node in-node input-a" data-node="input"><span class="node-icon">01</span><b>Параметры</b><small>План запуска</small></div>
+      <div class="flow-node in-node input-b" data-node="validate"><span class="node-icon">02</span><b>Проверка</b><small>Доступы · данные</small></div>
+      <div class="flow-node in-node input-c" data-node="media"><span class="node-icon">03</span><b>Материалы</b><small>Медиа · каталог</small></div>
+      <div class="engine-node"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="engine-core"><span class="engine-star">✳</span><b>ENGINE</b><small>STATE · QUEUE</small></div><div class="engine-caption"><span class="led"></span> WORKFLOW</div></div>
+      <div class="flow-node out-node output-a" data-node="execute"><span class="node-icon">↗</span><b>API</b><small>Выполнение</small></div>
+      <div class="flow-node out-node output-b" data-node="verify"><span class="node-icon">✓</span><b>Сверка</b><small>Подтверждение</small></div>
+      <div class="flow-node out-node output-c" data-node="report"><span class="node-icon">▥</span><b>Отчёт</b><small>Результаты</small></div>
+      <div class="recovery-tag">↻ CHECKPOINT · ПРОВЕРКА ПЕРЕД ПОВТОРОМ</div>
+    </div>
+    <div class="b-status"><div><span class="phase-kicker" id="phase-kicker">01 / INPUT</span><strong id="phase-title">Оператор задаёт план</strong><small id="phase-detail">Одна форма вместо множества ручных действий</small></div><span class="phase-badge" id="phase-event">ПЛАН СОБРАН</span></div>
+    <div class="timeline" aria-label="Этапы анимации">
+      <button type="button" class="phase-btn current" data-phase-index="0" aria-current="step"><span>01</span>План</button>
+      <button type="button" class="phase-btn" data-phase-index="1"><span>02</span>Проверка</button>
+      <button type="button" class="phase-btn" data-phase-index="2"><span>03</span>Очередь</button>
+      <button type="button" class="phase-btn" data-phase-index="3"><span>04</span>Сбой</button>
+      <button type="button" class="phase-btn" data-phase-index="4"><span>05</span>Сверка</button>
+      <button type="button" class="phase-btn" data-phase-index="5"><span>06</span>Отчёт</button>
+    </div>
+    <div class="board-footer"><button id="flow-toggle" type="button" aria-label="Пауза анимации">Ⅱ Пауза</button><button id="flow-restart" type="button">↻ Сначала</button><progress id="flow-progress" max="6" value="1" aria-label="Этап анимации"></progress><span id="flow-count">01 / 06</span></div>
+  </div>
+</section>
+<section class="benefit wrap" id="savings" aria-labelledby="save-title">
+ <div class="section-label"><span>02 / HUMAN TIME</span><span>КАЛЬКУЛЯТОР · НЕ ФАКТИЧЕСКИЙ ЗАМЕР</span></div>
+ <div class="savings-grid">
+  <div class="saving-result"><div class="eyebrow" id="savings-label">ПОТЕНЦИАЛЬНАЯ ЭКОНОМИЯ</div><h2 id="save-title">Время возвращается<br>к человеку.</h2><div class="hours-value"><span id="saved-hours">42,7</span><small>ч / 4 недели</small></div><p><strong id="saved-days">5,3 рабочих дня</strong> <span id="savings-note">на эксперименты, аналитику и улучшение продукта.</span></p><div class="comparison"><div><span>Ручная работа</span><strong id="manual-hours">53,3 ч</strong></div><progress id="manual-bar" value="100" max="100" aria-label="Ручная работа"></progress><div><span>С автоматизацией</span><strong id="auto-hours">10,7 ч</strong></div><progress id="auto-bar" value="20" max="100" aria-label="Активная работа с автоматизацией"></progress></div></div>
+  <div class="savings-controls"><div class="control-head"><span>ВАШ СЦЕНАРИЙ</span><span class="demo-indicator">ИЗМЕНЯЙТЕ</span></div><label for="job-volume">Задач в неделю <output id="volume-label" for="job-volume">40</output></label><input id="job-volume" type="range" min="5" max="200" value="40" step="5">
+  <label for="manual-time">Вручную, минут на задачу <output id="manual-label" for="manual-time">20</output></label><input id="manual-time" type="range" min="5" max="60" value="20" step="1">
+  <label for="auto-time">Активное участие, минут <output id="auto-label" for="auto-time">4</output></label><input id="auto-time" type="range" min="0" max="60" value="4" step="1">
+  <div class="calc-note">Пример на условных вводных. Формула: задачи × (ручные минуты − активные минуты) × 4 / 60. Не измеренный эффект проекта; ожидание API не считается активной работой.</div></div>
+ </div>
+</section>
+    <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-label"><span>03 / ПРАКТИКА</span><span>OFFLINE SIMULATION</span></div>
+        <div class="demo-grid launch-grid">
+          <div class="demo-copy"><h2 id="demo-title">Возьмите<br>управление<br><span>на себя.</span></h2><p>Пройдите один сценарий самостоятельно. Выбор → план → подтверждение → результат.</p><ol class="demo-story"><li><span>01</span> Кампания и страна</li><li><span>02</span> Выбранные креативы</li><li><span>03</span> Готовые кабинеты</li><li><span>04</span> План → запуск → результат</li></ol><div class="boundary-note">Упрощённая симуляция, не рабочий интерфейс. Все данные вымышлены. Ничего не загружается в Meta, деньги не списываются. Время выполнения условное.</div></div>
+          <div class="demo-panel launch-panel" id="launch-demo" data-step="campaign" data-status="draft">
+            <div class="demo-panel-top"><span>FB AUTOLOAD / ЗАПУСК</span><span class="small-badge">INTERACTIVE DEMO</span></div>
+            <ol class="launch-stepper" aria-label="Этапы запуска"><li class="current" aria-current="step"><span>1</span>Кампания</li><li><span>2</span>Креативы</li><li><span>3</span>Кабинеты</li><li><span>4</span>План</li><li><span>5</span>Результат</li></ol>
+            <div class="launch-caption" id="step-caption">Шаг 1 из 5</div>
+            <section class="launch-stage" data-panel="campaign" aria-labelledby="stage-campaign">
+              <h3 id="stage-campaign" tabindex="-1">Что запускаем?</h3><p class="stage-help">Выберите кампанию из демонстрационного списка.</p>
+              <label class="launch-field" for="demo-campaign">Кампания<select id="demo-campaign"><option value="">Выберите кампанию</option></select></label>
+              <div class="launch-preset"><span>Видео</span><span>Языки</span><span>Purchase</span><span>ABO</span></div><p class="stage-note">В этом примере — один эдсет на креатив. После выбора кабинетов покажем полный план до запуска.</p>
+            </section>
+            <section class="launch-stage" data-panel="creatives" aria-labelledby="stage-creatives" hidden>
+              <h3 id="stage-creatives" tabindex="-1">Добавьте креативы</h3><p class="stage-help">Отметьте демонстрационные видео. Личные файлы не нужны.</p><div class="selection-meta">Выбрано <strong id="creative-count">0 из 3</strong></div><div class="creative-options" id="creative-options"></div>
+            </section>
+            <section class="launch-stage" data-panel="accounts" aria-labelledby="stage-accounts" hidden>
+              <h3 id="stage-accounts" tabindex="-1">На какие кабинеты?</h3><p class="stage-help">Выберите готовые кабинеты. Недоступный выбрать нельзя.</p><div class="selection-meta">Кабинеты <strong id="account-count">0 выбрано</strong></div><div id="account-options"></div>
+            </section>
+            <section class="launch-stage" data-panel="review" aria-labelledby="stage-review" hidden>
+              <h3 id="stage-review" tabindex="-1">Всё на одном экране</h3><p class="stage-help">Проверьте план. Ничего не начинается без подтверждения.</p><dl class="launch-plan"><div><dt>Кампания</dt><dd id="plan-campaign"></dd></div><div><dt>Креативы</dt><dd id="plan-creatives"></dd></div><div><dt>Кабинеты</dt><dd id="plan-accounts"></dd></div><div><dt>Бюджет ABO</dt><dd id="plan-budget"></dd></div></dl><div class="plan-total"><strong id="plan-total"></strong><span id="plan-daily"></span></div>
+            </section>
+            <section class="launch-stage" data-panel="result" aria-labelledby="stage-result" hidden>
+              <h3 id="stage-result" tabindex="-1"><span id="result-heading">Приложение выполняет план</span></h3><p class="stage-help" id="result-summary"></p><div class="progress-meta"><span id="launch-activity">Подготовка выбранных медиа</span><strong id="launch-progress-text">0%</strong></div><progress id="launch-progress" value="0" max="100" aria-label="Выполнение демо-запуска">0%</progress><div class="launch-results" id="launch-results"></div>
+            </section>
+            <div class="launch-actions"><button type="button" class="launch-back" id="demo-back" hidden>← Назад</button><button type="button" class="button primary" id="demo-next" disabled>Продолжить →</button><button type="button" class="button primary" id="demo-start" hidden>Запустить демо →</button><button type="button" class="button primary" id="demo-restart" hidden>Пройти ещё раз ↻</button></div>
+            <p class="launch-status" id="launch-status" role="status" aria-live="polite">Загрузка интерактивного примера…</p>
+            <template id="creative-template"><label class="creative-option"><input type="checkbox"><span class="creative-poster"><span aria-hidden="true">▶</span><small></small></span><span class="option-copy"><strong class="option-name"></strong><small class="option-detail"></small></span></label></template>
+            <template id="account-template"><label class="account-option"><input type="checkbox"><span class="option-copy"><strong class="option-name"></strong><small class="option-detail"></small></span><span class="option-state"></span></label></template>
+            <template id="result-template"><div class="launch-result-row"><span class="result-check" aria-hidden="true">✓</span><span class="option-copy"><strong class="option-name"></strong><small class="option-detail"></small></span><span class="result-state"></span></div></template>
+            <noscript><p>Интерактивный пример требует JavaScript. Архитектура и описание проекта доступны без него.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="architecture wrap" id="architecture" aria-labelledby="architecture-title">
+ <div class="section-label"><span>04 / ENGINEERING</span><span>SHARED CODE · SEPARATE STATE</span></div>
+ <h2 id="architecture-title">Архитектура с запасом.</h2>
+ <div class="feature-grid"><article><div class="feature-icon">◈</div><h3>Очередь</h3><p>План и состояние каждого задания.</p><div class="mini-queue"><i></i><i></i><i></i><i></i><i></i></div></article><article><div class="feature-icon">↺</div><h3>Восстановление</h3><p>Сначала сверка, затем следующий шаг.</p><div class="mini-check"><span>CHECKPOINT</span><b>✓</b><span>RESUME</span></div></article><article><div class="feature-icon">▥</div><h3>Отчётность</h3><p>Результат по объектам и источникам.</p><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></article></div>
+ <div class="tech-stack"><span>Node.js</span><span>JavaScript</span><span>SQLite</span><span>REST API</span><span>MCP</span><span>Playwright</span></div>
+</section>
+<section class="project-scale wrap" id="scale" aria-labelledby="scale-title">
+ <div class="section-label"><span>05 / SCALE</span><span>Срез на 24 декабря 2026</span></div>
+ <h2 id="scale-title">Масштаб проекта</h2><p>Не размер этой страницы, а закрытое приложение за ней.</p>
+ <dl class="scale-metrics"><div><dt>Строк исходников</dt><dd class="scale-value">≈102 тыс.</dd><dd class="scale-detail">355 файлов в прикладном контуре</dd></div><div><dt>Интеграции*</dt><dd class="scale-value">6</dd><dd class="scale-detail">Meta, AdsPower, Dolphin, Keitaro, PWA Partners, Telegram</dd></div><div><dt>Сценарии запуска</dt><dd class="scale-value">3</dd><dd class="scale-detail">Прямой · многоязычный · каталожный</dd></div><div><dt>Изоляция данных</dt><dd class="scale-value">2</dd><dd class="scale-detail">Базовые рабочие контуры на общем ядре</dd></div></dl>
+ <p class="scale-method">Срез исходников на <time datetime="2026-12-24">24 декабря 2026</time>: 102 272 физические строки в 355 отслеживаемых прикладных файлах (ядро, интерфейс, серверы, интеграции, расширения). Включены комментарии и пустые строки, исключены тесты, зависимости, исследовательские файлы, медиа, данные и сборки. *Шесть интеграций и два базовых контура ранее подтверждены в описании проекта. Объём кода не является метрикой экономии.</p>
+</section>
+<section class="role-section" id="role" aria-labelledby="role-title"><div class="wrap role-v2"><div><span class="eyebrow">06 / МОЙ ВКЛАД</span><h2 id="role-title">От рабочей проблемы<br>до работающего продукта.</h2><p>Никита Борисов · AI Automation Developer</p></div><div class="role-cards"><span>01 <b>Формализую бизнес-логику</b></span><span>02 <b>Проектирую процессы и архитектуру</b></span><span>03 <b>Работаю с Claude Code и Codex</b></span><span>04 <b>Проверяю на реальных сценариях</b></span></div></div></section>
+</main><footer class="wrap"><a class="brand" href="#"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMxNjIzMmMiLz48cGF0aCBkPSJNMTAgMjhWMTJoN3YxNk0yMyAyOFYxMmg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYWYzNmIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xNyAyMGgxMyIgc3Ryb2tlPSIjYmFmMzZiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K" width="26" height="26" alt="">FB Autoload</a><p>Демонстрационные интерфейсы и данные. Без внешних действий.</p><a href="#main">Наверх ↑</a></footer>
+<script>const loadDemoModule = () => {
+const DEMO_CAMPAIGNS = Object.freeze([
+  Object.freeze({ id: "store-es", name: "Demo Store · Испания", country: "ES" }),
+  Object.freeze({ id: "store-br", name: "Demo Store · Бразилия", country: "BR" }),
+]);
+const DEMO_CREATIVES = Object.freeze([
+  Object.freeze({ id: "studio", name: "studio_01.mp4", label: "STUDIO", detail: "Видео · 15 сек · 9:16" }),
+  Object.freeze({ id: "detail", name: "detail_02.mp4", label: "DETAIL", detail: "Видео · 15 сек · 9:16" }),
+  Object.freeze({ id: "story", name: "story_03.mp4", label: "STORY", detail: "Видео · 15 сек · 9:16" }),
+]);
+const DEMO_ACCOUNTS = Object.freeze([
+  Object.freeze({ id: "DEMO-A1", profile: "Профиль A", available: true, detail: "Доступы и ресурсы готовы" }),
+  Object.freeze({ id: "DEMO-A2", profile: "Профиль A", available: true, detail: "Доступы и ресурсы готовы" }),
+  Object.freeze({ id: "DEMO-B1", profile: "Профиль B", available: true, detail: "Доступы и ресурсы готовы" }),
+  Object.freeze({ id: "DEMO-B2", profile: "Профиль B", available: false, detail: "Требуется вход · недоступен для выбора" }),
+]);
+const DEMO_STAGES = Object.freeze(["Медиа подготовлены", "Кампании созданы", "Эдсеты созданы", "Объявления созданы", "Результат проверен"]);
+const DEMO_STEPS = Object.freeze(["campaign", "creatives", "accounts", "review", "result"]);
+
+function createLaunchDemo() {
+  return { step: "campaign", campaignId: "", creativeIds: [], accountIds: [], status: "draft", progress: 0, results: [] };
+}
+
+function editable(state, step) {
+  if (state.status !== "draft" || state.step !== step) throw new Error("Сначала вернитесь на соответствующий шаг");
+}
+
+function selectCampaign(state, campaignId) {
+  editable(state, "campaign");
+  if (campaignId && !DEMO_CAMPAIGNS.some(item => item.id === campaignId)) throw new Error("Неизвестная демо-кампания");
+  return { ...state, campaignId };
+}
+
+function toggleSelection(selected, id) {
+  return selected.includes(id) ? selected.filter(value => value !== id) : [...selected, id];
+}
+
+function toggleCreative(state, creativeId) {
+  editable(state, "creatives");
+  if (!DEMO_CREATIVES.some(item => item.id === creativeId)) throw new Error("Неизвестный демо-креатив");
+  return { ...state, creativeIds: toggleSelection(state.creativeIds, creativeId) };
+}
+
+function toggleAccount(state, accountId) {
+  editable(state, "accounts");
+  if (!DEMO_ACCOUNTS.some(item => item.id === accountId && item.available)) throw new Error("Кабинет недоступен для выбора");
+  return { ...state, accountIds: toggleSelection(state.accountIds, accountId) };
+}
+
+function canContinue(state) {
+  if (state.status !== "draft") return false;
+  if (state.step === "campaign") return DEMO_CAMPAIGNS.some(item => item.id === state.campaignId);
+  if (state.step === "creatives") return state.creativeIds.length > 0;
+  if (state.step === "accounts") return state.accountIds.length > 0;
+  return false;
+}
+
+function nextStep(state) {
+  if (!canContinue(state)) throw new Error("Завершите выбор на текущем шаге");
+  return { ...state, step: DEMO_STEPS[DEMO_STEPS.indexOf(state.step) + 1] };
+}
+
+function previousStep(state) {
+  if (state.status !== "draft" || !DEMO_STEPS.includes(state.step) || state.step === "campaign") throw new Error("Назад на этом этапе недоступно");
+  return { ...state, step: DEMO_STEPS[DEMO_STEPS.indexOf(state.step) - 1] };
+}
+
+function summarizeDemo(state) {
+  const campaign = DEMO_CAMPAIGNS.find(item => item.id === state.campaignId);
+  const creatives = state.creativeIds.map(id => DEMO_CREATIVES.find(item => item.id === id));
+  const accounts = state.accountIds.map(id => DEMO_ACCOUNTS.find(item => item.id === id && item.available));
+  if (!campaign || !creatives.length || !accounts.length || creatives.some(item => !item) || accounts.some(item => !item)) throw new Error("План не готов к запуску");
+  if (new Set(state.creativeIds).size !== creatives.length || new Set(state.accountIds).size !== accounts.length) throw new Error("План содержит повторяющиеся объекты");
+  const adSets = creatives.length * accounts.length;
+  return { campaign, creatives, accounts, campaigns: accounts.length, adSets, ads: adSets, budgetPerAdSet: 5, dailyBudget: adSets * 5 };
+}
+
+function startDemo(state) {
+  editable(state, "review");
+  summarizeDemo(state);
+  return { ...state, step: "result", status: "running", progress: 0, results: [] };
+}
+
+function advanceDemo(state) {
+  if (state.status === "completed") return state;
+  if (state.step !== "result" || state.status !== "running") throw new Error("Демо ещё не запущено");
+  const plan = summarizeDemo(state);
+  const progress = Math.min(state.progress + 1, DEMO_STAGES.length);
+  const completed = progress === DEMO_STAGES.length;
+  return {
+    ...state, progress, status: completed ? "completed" : "running",
+    results: completed ? plan.accounts.map(account => ({
+      accountId: account.id, profile: account.profile, campaignId: `campaign-${account.id.toLowerCase()}`,
+      adSetIds: plan.creatives.map(creative => `adset-${account.id.toLowerCase()}-${creative.id}`),
+      adIds: plan.creatives.map(creative => `ad-${account.id.toLowerCase()}-${creative.id}`),
+      status: "completed",
+    })) : [],
+  };
+}
+
+return { DEMO_CAMPAIGNS, DEMO_CREATIVES, DEMO_ACCOUNTS, DEMO_STAGES, DEMO_STEPS, createLaunchDemo, selectCampaign, toggleCreative, toggleAccount, canContinue, nextStep, previousStep, summarizeDemo, startDemo, advanceDemo };
+};
+
+async function connectDemo() {
+  const root = document.getElementById("launch-demo");
+  const status = document.getElementById("launch-status");
+  let model;
+  try {
+    model = await loadDemoModule();
+  } catch {
+    status.textContent = "Не удалось загрузить демо. Обновите страницу или откройте автономную версию.";
+    return;
+  }
+  let state = model.createLaunchDemo();
+  let animationTimer = null;
+  const campaign = document.getElementById("demo-campaign");
+  const next = document.getElementById("demo-next");
+  const back = document.getElementById("demo-back");
+  const start = document.getElementById("demo-start");
+  const restart = document.getElementById("demo-restart");
+  const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+
+  for (const item of model.DEMO_CAMPAIGNS) {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.name;
+    campaign.append(option);
+  }
+  for (const [index, item] of model.DEMO_CREATIVES.entries()) {
+    const option = document.getElementById("creative-template").content.cloneNode(true);
+    const input = option.querySelector("input");
+    input.value = item.id;
+    input.addEventListener("change", () => { state = model.toggleCreative(state, item.id); render(); });
+    option.querySelector(".creative-poster").dataset.tone = String(index);
+    option.querySelector(".creative-poster small").textContent = item.label;
+    option.querySelector(".option-name").textContent = item.name;
+    option.querySelector(".option-detail").textContent = item.detail;
+    document.getElementById("creative-options").append(option);
+  }
+  for (const item of model.DEMO_ACCOUNTS) {
+    const option = document.getElementById("account-template").content.cloneNode(true);
+    const input = option.querySelector("input");
+    input.value = item.id;
+    input.disabled = !item.available;
+    input.addEventListener("change", () => { state = model.toggleAccount(state, item.id); render(); });
+    option.querySelector(".account-option").classList.toggle("unavailable", !item.available);
+    option.querySelector(".option-name").textContent = `${item.id} · ${item.profile}`;
+    option.querySelector(".option-detail").textContent = item.detail;
+    option.querySelector(".option-state").textContent = item.available ? "Готов" : "Нет доступа";
+    document.getElementById("account-options").append(option);
+  }
+
+  function render() {
+    root.dataset.step = state.step;
+    root.dataset.status = state.status;
+    const current = model.DEMO_STEPS.indexOf(state.step);
+    for (const [index, item] of [...root.querySelectorAll(".launch-stepper li")].entries()) {
+      item.classList.toggle("current", index === current);
+      item.classList.toggle("finished", index < current || state.status === "completed");
+      if (index === current) item.setAttribute("aria-current", "step");
+      else item.removeAttribute("aria-current");
+    }
+    for (const panel of root.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== state.step;
+    document.getElementById("step-caption").textContent = `Шаг ${current + 1} из ${model.DEMO_STEPS.length}`;
+    campaign.value = state.campaignId;
+    for (const input of root.querySelectorAll("#creative-options input")) input.checked = state.creativeIds.includes(input.value);
+    for (const input of root.querySelectorAll("#account-options input")) input.checked = state.accountIds.includes(input.value);
+    document.getElementById("creative-count").textContent = `${state.creativeIds.length} из ${model.DEMO_CREATIVES.length}`;
+    document.getElementById("account-count").textContent = `${state.accountIds.length} выбрано`;
+    next.hidden = !["campaign", "creatives", "accounts"].includes(state.step);
+    next.disabled = !model.canContinue(state);
+    back.hidden = state.step === "campaign" || state.step === "result";
+    start.hidden = state.step !== "review";
+    restart.hidden = state.step !== "result";
+    restart.disabled = state.status === "running";
+    status.textContent = state.status === "running" ? "Симуляция запуска · без реальных запросов" : state.status === "completed" ? "Симуляция завершена · ничего не опубликовано в Meta" : "Демонстрационные кампании, файлы и кабинеты";
+    if (["review", "result"].includes(state.step)) {
+      const plan = model.summarizeDemo(state);
+      document.getElementById("plan-campaign").textContent = plan.campaign.name;
+      document.getElementById("plan-creatives").textContent = plan.creatives.map(item => item.name).join(" · ");
+      document.getElementById("plan-accounts").textContent = plan.accounts.map(item => item.id).join(" · ");
+      document.getElementById("plan-budget").textContent = `${money(plan.budgetPerAdSet)} / эдсет / день`;
+      document.getElementById("plan-total").textContent = `${plan.campaigns} камп. · ${plan.adSets} эдс. · ${plan.ads} объявл.`;
+      document.getElementById("plan-daily").textContent = `Всего ${money(plan.dailyBudget)} в день в демо-плане`;
+      renderResult(plan);
+    }
+  }
+
+  function renderResult(plan) {
+    const progress = Math.round(state.progress / model.DEMO_STAGES.length * 100);
+    const bar = document.getElementById("launch-progress");
+    bar.value = progress;
+    bar.textContent = `${progress}%`;
+    document.getElementById("launch-progress-text").textContent = `${progress}%`;
+    document.getElementById("result-heading").textContent = state.status === "completed" ? "Готово. Результат по каждому кабинету." : "Приложение выполняет план";
+    document.getElementById("result-summary").textContent = state.status === "completed" ? `${plan.campaigns} камп. · ${plan.adSets} эдс. · ${plan.ads} объявл. созданы в демо` : "Медиа → кампании → эдсеты → объявления → проверка";
+    document.getElementById("launch-activity").textContent = state.progress ? model.DEMO_STAGES[state.progress - 1] : "Подготовка выбранных медиа";
+    const rows = document.getElementById("launch-results");
+    rows.replaceChildren();
+    for (const account of plan.accounts) {
+      const row = document.getElementById("result-template").content.cloneNode(true);
+      row.querySelector(".option-name").textContent = account.id;
+      row.querySelector(".option-detail").textContent = state.status === "completed" ? `1 кампания · ${plan.creatives.length} эдс. · ${plan.creatives.length} объявл.` : account.profile;
+      row.querySelector(".result-state").textContent = state.status === "completed" ? "Создано в демо" : state.progress ? "В работе" : "В очереди";
+      rows.append(row);
+    }
+  }
+
+  function move(transform) {
+    state = transform(state);
+    render();
+    document.getElementById(`stage-${state.step}`).focus({ preventScroll: true });
+  }
+  campaign.addEventListener("change", () => { state = model.selectCampaign(state, campaign.value); render(); });
+  next.addEventListener("click", () => move(model.nextStep));
+  back.addEventListener("click", () => move(model.previousStep));
+  start.addEventListener("click", () => {
+    if (state.status !== "draft" || state.step !== "review") return;
+    move(model.startDemo);
+    const advance = () => {
+      state = model.advanceDemo(state);
+      render();
+      if (state.status === "completed") { clearInterval(animationTimer); animationTimer = null; }
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      while (state.status === "running") advance();
+    } else animationTimer = setInterval(advance, 450);
+  });
+  restart.addEventListener("click", () => {
+    if (state.status === "running") return;
+    clearInterval(animationTimer);
+    animationTimer = null;
+    move(model.createLaunchDemo);
+  });
+  render();
+}
+
+connectDemo();
+
+// Motion-first explanatory demo: deliberately fictional, no external calls.
+const FLOW_PHASES = Object.freeze([
+  ["01 / INPUT","Оператор задаёт план","Одна форма вместо множества ручных действий","ПЛАН СОБРАН"],
+  ["02 / CHECK","Система проверяет ресурсы","Проверка доступов, материалов и параметров до исполнения","ПРОВЕРЕНО"],
+  ["03 / QUEUE","Движок выполняет этапы","Очередь синхронизирует операции; ID и прогресс сохраняются","В РАБОТЕ"],
+  ["04 / INCIDENT","Ответ API не получен","Операция приостановлена: не повторяем запись вслепую","СБОЙ ОБНАРУЖЕН"],
+  ["05 / RECOVERY","Сверка и восстановление","Если объект подтверждён, продолжаем с сохранённого шага","CHECKPOINT ✓"],
+  ["06 / OUTPUT","Результат собран","Отчёт по выполненным операциям и исключениям","ЗАВЕРШЕНО ✓"],
+]);
+
+function connectFlow() {
+  const panel = document.getElementById("flowboard");
+  const steps = [...panel.querySelectorAll(".phase-btn")];
+  const toggle = document.getElementById("flow-toggle");
+  const restart = document.getElementById("flow-restart");
+  const progress = document.getElementById("flow-progress");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const svg = panel.querySelector("svg");
+  let phase = 0, timer = null, playing = false;
+  function paint() {
+    panel.dataset.phase = String(phase);
+    panel.dataset.playing = String(playing);
+    const [kicker,title,detail,event] = FLOW_PHASES[phase];
+    document.getElementById("phase-kicker").textContent = kicker;
+    document.getElementById("phase-title").textContent = title;
+    document.getElementById("phase-detail").textContent = detail;
+    document.getElementById("phase-event").textContent = event;
+    document.getElementById("flow-count").textContent = `${String(phase+1).padStart(2,"0")} / 06`;
+    progress.value = phase + 1;
+    steps.forEach((s,i) => {
+      s.classList.toggle("current", i===phase);
+      s.classList.toggle("finished", i<phase);
+      if (i===phase) s.setAttribute("aria-current","step");
+      else s.removeAttribute("aria-current");
+    });
+    toggle.textContent = playing ? "Ⅱ Пауза" : "▶ Воспроизвести";
+    toggle.setAttribute("aria-label", playing ? "Пауза анимации" : "Воспроизвести анимацию");
+    if (playing && !reduced.matches) svg.unpauseAnimations?.();
+    else svg.pauseAnimations?.();
+  }
+  function stop() { clearTimeout(timer); timer=null; playing=false; paint(); }
+  function tick() {
+    if (!playing) return;
+    if (phase === FLOW_PHASES.length - 1) { stop(); return; }
+    phase += 1; paint(); timer=setTimeout(tick, phase===3 ? 3600 : 2700);
+  }
+  function play(reset=false) {
+    clearTimeout(timer);
+    if(reset || phase === FLOW_PHASES.length - 1) phase=0;
+    playing=true; paint(); timer=setTimeout(tick, 2700);
+  }
+  steps.forEach((s,i)=>s.addEventListener("click",()=>{phase=i;stop();}));
+  toggle.addEventListener("click",()=>playing?stop():play());
+  restart.addEventListener("click",()=>{phase=0;if(reduced.matches)stop();else play(true);});
+  reduced.addEventListener?.("change",()=>{if(reduced.matches)stop();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)stop();});
+  if(reduced.matches)paint();else play(true);
+}
+function connectSavings() {
+  const volume = document.getElementById("job-volume");
+  const manual = document.getElementById("manual-time");
+  const auto = document.getElementById("auto-time");
+  const fmt = n => new Intl.NumberFormat("ru-RU",{maximumFractionDigits:1}).format(n);
+  function update() {
+    const n=Number(volume.value), m=Number(manual.value), a=Number(auto.value);
+    const manualHours=n*m*4/60, automatedHours=n*a*4/60, saved=manualHours-automatedHours;
+    document.getElementById("volume-label").textContent=String(n);
+    document.getElementById("manual-label").textContent=String(m);
+    document.getElementById("auto-label").textContent=String(a);
+    document.getElementById("manual-hours").textContent=fmt(manualHours)+" ч";
+    document.getElementById("auto-hours").textContent=fmt(automatedHours)+" ч";
+    document.getElementById("saved-hours").textContent=fmt(Math.abs(saved));
+    document.getElementById("savings-label").textContent=saved>=0?"ПОТЕНЦИАЛЬНАЯ ЭКОНОМИЯ":"ДОПОЛНИТЕЛЬНЫЕ ЗАТРАТЫ ВРЕМЕНИ";
+    document.getElementById("saved-days").textContent=fmt(Math.abs(saved)/8)+" раб. дн.";
+    document.getElementById("savings-note").textContent=saved>=0?"на эксперименты, аналитику и улучшение продукта.":"добавится к нагрузке при этих вводных."
+    const max=Math.max(manualHours,automatedHours,1);
+    document.getElementById("manual-bar").value=manualHours/max*100;
+    document.getElementById("auto-bar").value=automatedHours/max*100;
+  }
+  [volume,manual,auto].forEach(el=>el.addEventListener("input",update));update();
+}
+connectFlow();
+connectSavings();
+</script>
+</body></html>
